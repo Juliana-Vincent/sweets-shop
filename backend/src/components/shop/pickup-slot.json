@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shop_pickup_slots",
+  "info": {
+    "displayName": "PickupSlot"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {}
+}

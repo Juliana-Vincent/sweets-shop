@@ -1,0 +1,60 @@
+{
+  "kind": "singleType",
+  "collectionName": "shop_settings",
+  "info": {
+    "singularName": "shop-setting",
+    "pluralName": "shop-settings",
+    "displayName": "ShopSetting"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "pickupAddress": {
+      "type": "string"
+    },
+    "minLeadTimeDays": {
+      "type": "integer",
+      "default": 2
+    },
+    "bookingWindowDays": {
+      "type": "integer",
+      "default": 30
+    },
+    "maxOrdersPerDay": {
+      "type": "integer"
+    },
+    "pickupMonday": {
+      "type": "boolean"
+    },
+    "pickupTuesday": {
+      "type": "boolean"
+    },
+    "pickupWednesday": {
+      "type": "boolean"
+    },
+    "pickupThursday": {
+      "type": "boolean"
+    },
+    "pickupFriday": {
+      "type": "boolean"
+    },
+    "pickupSaturday": {
+      "type": "boolean"
+    },
+    "pickupSunday": {
+      "type": "boolean"
+    },
+    "pickupSlots": {
+      "type": "component",
+      "component": "shop.pickup-slot",
+      "repeatable": true
+    },
+    "closedDates": {
+      "type": "component",
+      "component": "shop.closed-date",
+      "repeatable": true
+    }
+  }
+}

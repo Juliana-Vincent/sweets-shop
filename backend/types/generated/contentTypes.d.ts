@@ -689,6 +689,53 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
+  collectionName: 'orders';
+  info: {
+    displayName: 'Order';
+    pluralName: 'orders';
+    singularName: 'order';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    customerLocale: Schema.Attribute.String;
+    customerName: Schema.Attribute.String & Schema.Attribute.Required;
+    email: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'order.order-item', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::order.order'> &
+      Schema.Attribute.Private;
+    marketingConsent: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    note: Schema.Attribute.Text;
+    orderNumber: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    orderStatus: Schema.Attribute.Enumeration<
+      ['new', 'confirmed', 'ready', 'completed', 'cancelled']
+    > &
+      Schema.Attribute.DefaultTo<'new'>;
+    paymentStatus: Schema.Attribute.Enumeration<
+      ['unpaid', 'paid', 'refunded']
+    > &
+      Schema.Attribute.DefaultTo<'unpaid'>;
+    phone: Schema.Attribute.String & Schema.Attribute.Required;
+    pickupDate: Schema.Attribute.Date & Schema.Attribute.Required;
+    pickupSlot: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    termsAcceptedAt: Schema.Attribute.DateTime;
+    total: Schema.Attribute.Decimal;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   collectionName: 'products';
   info: {
@@ -782,6 +829,47 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+  };
+}
+
+export interface ApiShopSettingShopSetting extends Struct.SingleTypeSchema {
+  collectionName: 'shop_settings';
+  info: {
+    displayName: 'ShopSetting';
+    pluralName: 'shop-settings';
+    singularName: 'shop-setting';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    bookingWindowDays: Schema.Attribute.Integer &
+      Schema.Attribute.DefaultTo<30>;
+    closedDates: Schema.Attribute.Component<'shop.closed-date', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shop-setting.shop-setting'
+    > &
+      Schema.Attribute.Private;
+    maxOrdersPerDay: Schema.Attribute.Integer;
+    minLeadTimeDays: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<2>;
+    pickupAddress: Schema.Attribute.String;
+    pickupFriday: Schema.Attribute.Boolean;
+    pickupMonday: Schema.Attribute.Boolean;
+    pickupSaturday: Schema.Attribute.Boolean;
+    pickupSlots: Schema.Attribute.Component<'shop.pickup-slot', true>;
+    pickupSunday: Schema.Attribute.Boolean;
+    pickupThursday: Schema.Attribute.Boolean;
+    pickupTuesday: Schema.Attribute.Boolean;
+    pickupWednesday: Schema.Attribute.Boolean;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1301,7 +1389,9 @@ declare module '@strapi/strapi' {
       'api::category.category': ApiCategoryCategory;
       'api::global.global': ApiGlobalGlobal;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::order.order': ApiOrderOrder;
       'api::product.product': ApiProductProduct;
+      'api::shop-setting.shop-setting': ApiShopSettingShopSetting;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

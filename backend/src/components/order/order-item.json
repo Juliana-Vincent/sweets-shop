@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_order_order_items",
+  "info": {
+    "displayName": "OrderItem"
+  },
+  "options": {},
+  "attributes": {
+    "productDocumentId": {
+      "type": "string"
+    },
+    "productName": {
+      "type": "string"
+    },
+    "unitPrice": {
+      "type": "decimal"
+    },
+    "quantity": {
+      "type": "integer"
+    },
+    "lineTotal": {
+      "type": "decimal"
+    }
+  },
+  "config": {}
+}

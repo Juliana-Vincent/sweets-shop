@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shop_closed_dates",
+  "info": {
+    "displayName": "ClosedDate"
+  },
+  "options": {},
+  "attributes": {
+    "date": {
+      "type": "date",
+      "required": true
+    }
+  },
+  "config": {}
+}

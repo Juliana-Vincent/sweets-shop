@@ -11,6 +11,20 @@ export interface LayoutFooterColumn extends Struct.ComponentSchema {
   };
 }
 
+export interface OrderOrderItem extends Struct.ComponentSchema {
+  collectionName: 'components_order_order_items';
+  info: {
+    displayName: 'OrderItem';
+  };
+  attributes: {
+    lineTotal: Schema.Attribute.Decimal;
+    productDocumentId: Schema.Attribute.String;
+    productName: Schema.Attribute.String;
+    quantity: Schema.Attribute.Integer;
+    unitPrice: Schema.Attribute.Decimal;
+  };
+}
+
 export interface SectionsCategoryGrid extends Struct.ComponentSchema {
   collectionName: 'components_sections_category_grids';
   info: {
@@ -99,10 +113,31 @@ export interface SharedStep extends Struct.ComponentSchema {
   };
 }
 
+export interface ShopClosedDate extends Struct.ComponentSchema {
+  collectionName: 'components_shop_closed_dates';
+  info: {
+    displayName: 'ClosedDate';
+  };
+  attributes: {
+    date: Schema.Attribute.Date & Schema.Attribute.Required;
+  };
+}
+
+export interface ShopPickupSlot extends Struct.ComponentSchema {
+  collectionName: 'components_shop_pickup_slots';
+  info: {
+    displayName: 'PickupSlot';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
       'layout.footer-column': LayoutFooterColumn;
+      'order.order-item': OrderOrderItem;
       'sections.category-grid': SectionsCategoryGrid;
       'sections.gift-banner': SectionsGiftBanner;
       'sections.hero': SectionsHero;
@@ -110,6 +145,8 @@ declare module '@strapi/strapi' {
       'sections.steps': SectionsSteps;
       'shared.link': SharedLink;
       'shared.step': SharedStep;
+      'shop.closed-date': ShopClosedDate;
+      'shop.pickup-slot': ShopPickupSlot;
     }
   }
 }
