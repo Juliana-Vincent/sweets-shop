@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_category_grids",
+  "info": {
+    "displayName": "CategoryGrid"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::category.category"
+    }
+  },
+  "config": {}
+}
