@@ -1,0 +1,56 @@
+{
+  "Header": {
+    "home": "Home page",
+    "mainMenu": "Main menu",
+    "cart": "Cart",
+    "cartWithCount": "Cart, {count, plural, one {# item} other {# items}}"
+  },
+  "Catalog": {
+    "title": "Our desserts",
+    "all": "All",
+    "filter": "Categories",
+    "empty": "Nothing in this category yet.",
+    "unavailable": "Currently unavailable",
+    "count": "{count, plural, one {# dessert} other {# desserts}}"
+  },
+  "Cart": {
+    "title": "Cart",
+    "add": "Add to cart",
+    "added": "Added to cart.",
+    "goToCart": "Go to cart",
+    "unavailable": "Currently unavailable",
+    "decrease": "Remove one",
+    "increase": "Add one",
+    "remove": "Remove",
+    "empty": "Your cart is empty.",
+    "browse": "Browse desserts",
+    "loading": "Loading cart…",
+    "missing": "This product is no longer available.",
+    "fixItems": "Remove unavailable items to continue.",
+    "subtotal": "Subtotal",
+    "pickupNote": "You'll choose the pickup day and time in the next step.",
+    "checkout": "Continue to checkout",
+    "each": "{price} each"
+  },
+  "Product": {
+    "home": "Home",
+    "catalog": "Desserts",
+    "addToCart": "Add to cart",
+    "unavailable": "Currently unavailable",
+    "leadTime": "Made to order. Please order at least {days, plural, one {# day} other {# days}} ahead.",
+    "allergens": "Allergens",
+    "noAllergens": "Contains none of the major allergens.",
+    "ingredients": "Ingredients"
+  },
+  "NotFound": {
+    "title": "Nothing sweet here",
+    "text": "This page doesn't exist or has been moved.",
+    "home": "Back to home",
+    "catalog": "Browse desserts"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "text": "Please try again.",
+    "retry": "Try again"
+  }
+}

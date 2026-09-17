@@ -1,0 +1,56 @@
+{
+  "Header": {
+    "home": "Úvodní stránka",
+    "mainMenu": "Hlavní menu",
+    "cart": "Košík",
+    "cartWithCount": "Košík, {count, plural, one {# kus} few {# kusy} other {# kusů}}"
+  },
+  "Catalog": {
+    "title": "Naše dezerty",
+    "all": "Vše",
+    "filter": "Kategorie",
+    "empty": "V této kategorii zatím nic není.",
+    "unavailable": "Momentálně nedostupné",
+    "count": "{count, plural, one {# dezert} few {# dezerty} other {# dezertů}}"
+  },
+  "Cart": {
+    "title": "Košík",
+    "add": "Přidat do košíku",
+    "added": "Přidáno do košíku.",
+    "goToCart": "Přejít do košíku",
+    "unavailable": "Momentálně nedostupné",
+    "decrease": "Ubrat kus",
+    "increase": "Přidat kus",
+    "remove": "Odebrat",
+    "empty": "Košík je zatím prázdný.",
+    "browse": "Prohlédnout dezerty",
+    "loading": "Načítám košík…",
+    "missing": "Tento produkt už není k dispozici.",
+    "fixItems": "Odeberte nedostupné položky, abyste mohli pokračovat.",
+    "subtotal": "Mezisoučet",
+    "pickupNote": "Den a čas odběru vyberete v dalším kroku.",
+    "checkout": "Pokračovat k objednávce",
+    "each": "{price} / ks"
+  },
+  "Product": {
+    "home": "Domů",
+    "catalog": "Dezerty",
+    "addToCart": "Přidat do košíku",
+    "unavailable": "Momentálně nedostupné",
+    "leadTime": "Pečeme na objednávku. Objednejte alespoň {days, plural, one {# den} few {# dny} other {# dní}} předem.",
+    "allergens": "Alergeny",
+    "noAllergens": "Neobsahuje žádné z hlavních alergenů.",
+    "ingredients": "Složení"
+  },
+  "NotFound": {
+    "title": "Tady nic sladkého není",
+    "text": "Stránka neexistuje nebo byla přesunuta.",
+    "home": "Zpět na úvod",
+    "catalog": "Prohlédnout dezerty"
+  },
+  "Error": {
+    "title": "Něco se pokazilo",
+    "text": "Zkuste to prosím znovu.",
+    "retry": "Zkusit znovu"
+  }
+}
