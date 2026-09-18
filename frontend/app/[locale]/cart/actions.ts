@@ -25,6 +25,7 @@ export async function loadCartProducts(locale: string, documentIds: string[]): P
       price: p.price,
       weight: p.weight,
       available: p.available,
+      leadTimeDays: p.leadTimeDays,
       image: url ? { url, alt: img?.alternativeText ?? p.name } : null,
     };
   });

@@ -21,6 +21,7 @@
       "default": "new",
       "enum": [
         "new",
+        "awaiting_payment",
         "confirmed",
         "ready",
         "completed",
@@ -75,6 +76,23 @@
     },
     "termsAcceptedAt": {
       "type": "datetime"
+    },
+    "paymentMethod": {
+      "type": "enumeration",
+      "default": "on_pickup",
+      "enum": [
+        "on_pickup",
+        "card"
+      ]
+    },
+    "stripeSessionId": {
+      "type": "string"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "order"
     }
   }
 }

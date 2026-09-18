@@ -5,5 +5,6 @@ export type CartProduct = {
   price: number;
   weight: string | null;
   available: boolean;
+  leadTimeDays: number | null;
   image: { url: string; alt: string } | null;
 };

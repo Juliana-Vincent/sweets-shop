@@ -717,9 +717,18 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
     orderStatus: Schema.Attribute.Enumeration<
-      ['new', 'confirmed', 'ready', 'completed', 'cancelled']
+      [
+        'new',
+        'awaiting_payment',
+        'confirmed',
+        'ready',
+        'completed',
+        'cancelled',
+      ]
     > &
       Schema.Attribute.DefaultTo<'new'>;
+    paymentMethod: Schema.Attribute.Enumeration<['on_pickup', 'card']> &
+      Schema.Attribute.DefaultTo<'on_pickup'>;
     paymentStatus: Schema.Attribute.Enumeration<
       ['unpaid', 'paid', 'refunded']
     > &
@@ -728,11 +737,16 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     pickupDate: Schema.Attribute.Date & Schema.Attribute.Required;
     pickupSlot: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    stripeSessionId: Schema.Attribute.String;
     termsAcceptedAt: Schema.Attribute.DateTime;
     total: Schema.Attribute.Decimal;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    users_permissions_user: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
   };
 }
 
@@ -1329,7 +1343,6 @@ export interface PluginUsersPermissionsUser
   };
   options: {
     draftAndPublish: false;
-    timestamps: true;
   };
   attributes: {
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
@@ -1349,11 +1362,15 @@ export interface PluginUsersPermissionsUser
       'plugin::users-permissions.user'
     > &
       Schema.Attribute.Private;
+    marketingConsent: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    order: Schema.Attribute.Relation<'oneToOne', 'api::order.order'>;
     password: Schema.Attribute.Password &
       Schema.Attribute.Private &
       Schema.Attribute.SetMinMaxLength<{
         minLength: 6;
       }>;
+    phone: Schema.Attribute.String;
     provider: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     resetPasswordToken: Schema.Attribute.String & Schema.Attribute.Private;

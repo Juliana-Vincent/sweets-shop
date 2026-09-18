@@ -29,8 +29,10 @@ export type Global = {
   copyright: string | null;
 };
 
-async function strapiFetch<T>(path: string, query: string, locale: string): Promise<T | null> {
-  const res = await fetch(`${STRAPI_URL}/api/${path}?locale=${locale}&${query}`, {
+async function strapiFetch<T>(path: string, query: string, locale?: string): Promise<T | null> {
+  const params = [locale ? `locale=${locale}` : "", query].filter(Boolean).join("&");
+
+  const res = await fetch(`${STRAPI_URL}/api/${path}?${params}`, {
     headers: { Authorization: `Bearer ${TOKEN}` },
     next: { revalidate: 60, tags: ["strapi"] },
   });
@@ -70,6 +72,7 @@ export type Product = {
   price: number;
   weight: string | null;
   available: boolean;
+  leadTimeDays: number | null;
   images: StrapiImage[] | null;
 };
 
@@ -213,7 +216,7 @@ export function getProductsByIds(locale: string, documentIds: string[]) {
   const query = qs.stringify(
     {
       filters: { documentId: { $in: documentIds } },
-      fields: ["name", "slug", "price", "weight", "available"],
+      fields: ["name", "slug", "price", "weight", "available", "leadTimeDays"],
       populate: { images: true },
       pagination: { pageSize: 100 },
     },
@@ -221,4 +224,27 @@ export function getProductsByIds(locale: string, documentIds: string[]) {
   );
 
   return strapiFetch<Product[]>("products", query, locale);
+}
+
+export type ShopSettings = {
+  pickupAddress: string | null;
+  minLeadTimeDays: number | null;
+  bookingWindowDays: number | null;
+  maxOrdersPerDay: number | null;
+  pickupMonday: boolean;
+  pickupTuesday: boolean;
+  pickupWednesday: boolean;
+  pickupThursday: boolean;
+  pickupFriday: boolean;
+  pickupSaturday: boolean;
+  pickupSunday: boolean;
+  pickupSlots: { id: number; label: string }[];
+  closedDates: { id: number; date: string }[];
+};
+
+export function getShopSettings() {
+  return strapiFetch<ShopSettings>(
+    "shop-setting",
+    "populate[pickupSlots]=true&populate[closedDates]=true",
+  );
 }
