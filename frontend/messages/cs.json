@@ -3,7 +3,64 @@
     "home": "Úvodní stránka",
     "mainMenu": "Hlavní menu",
     "cart": "Košík",
-    "cartWithCount": "Košík, {count, plural, one {# kus} few {# kusy} other {# kusů}}"
+    "cartWithCount": "Košík, {count, plural, one {# kus} few {# kusy} other {# kusů}}",
+    "account": "Můj účet",
+    "signIn": "Přihlásit se"
+  },
+  "Auth": {
+    "signIn": "Přihlásit se",
+    "signOut": "Odhlásit se",
+    "createAccount": "Vytvořit účet",
+    "registerIntro": "Uložíme si vaše údaje, takže příští objednávka bude rychlejší.",
+    "fullName": "Jméno a příjmení",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "password": "Heslo",
+    "passwordHint": "Alespoň 8 znaků.",
+    "terms": "Souhlasím s <link>obchodními podmínkami</link>.",
+    "haveAccount": "Už máte účet?",
+    "noAccount": "Ještě nemáte účet?",
+    "submitting": "Odesílám…",
+    "showPassword": "Zobrazit heslo",
+    "hidePassword": "Skrýt heslo",
+    "errors": {
+      "email": "Zadejte platný e-mail.",
+      "phone": "Zadejte platné telefonní číslo.",
+      "fullName": "Vyplňte jméno.",
+      "password": "Heslo musí mít alespoň 8 znaků.",
+      "terms": "Pro registraci je nutný souhlas s obchodními podmínkami.",
+      "credentials": "Nesprávný e-mail nebo heslo.",
+      "taken": "Účet s tímto e-mailem už existuje.",
+      "invalid": "Zkontrolujte prosím zvýrazněná pole.",
+      "rate": "Příliš mnoho pokusů. Zkuste to prosím za chvíli.",
+      "generic": "Něco se pokazilo. Zkuste to prosím znovu."
+    }
+  },
+  "Account": {
+    "title": "Můj účet",
+    "name": "Jméno",
+    "email": "E-mail",
+    "phone": "Telefon",
+    "orders": "Moje objednávky",
+    "noOrders": "Zatím tu nemáte žádnou objednávku.",
+    "browse": "Prohlédnout dezerty",
+    "status": {
+      "awaiting_payment": "Čeká na platbu",
+      "new": "Přijatá",
+      "confirmed": "Potvrzená",
+      "ready": "Připravená k odběru",
+      "completed": "Vyzvednutá",
+      "cancelled": "Zrušená"
+    },
+    "payment": {
+      "unpaid": "Nezaplaceno",
+      "paid": "Zaplaceno",
+      "refunded": "Vráceno"
+    },
+    "method": {
+      "on_pickup": "Platba při odběru",
+      "card": "Platba kartou"
+    }
   },
   "Catalog": {
     "title": "Naše dezerty",

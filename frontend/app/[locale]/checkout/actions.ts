@@ -7,6 +7,7 @@ import { getProductsByIds, getShopSettings, type Product } from "@/lib/strapi";
 import { getPickupDates, toPickupRules } from "@/lib/pickup";
 import { countOrdersForDate, createOrder, updateOrder, type NewOrder } from "@/lib/orders";
 import { sendOrderConfirmation, sendOwnerNotification } from "@/lib/email";
+import { getUser } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
 
 export type PlaceOrderResult =
@@ -54,6 +55,8 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   if (!hasLocale(routing.locales, data.locale)) return { ok: false, error: "invalid" };
 
   try {
+    const sessionUser = await getUser();
+
     // Merge duplicate lines
     const quantities = new Map<string, number>();
     for (const item of data.items) {
@@ -117,6 +120,7 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
       customerLocale: data.locale,
       marketingConsent: data.marketing,
       termsAcceptedAt: new Date().toISOString(),
+      user: sessionUser?.id ?? null,
     };
 
     const { orderNumber, documentId } = await createOrder(newOrder);

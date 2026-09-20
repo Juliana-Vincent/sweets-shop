@@ -73,11 +73,8 @@
       "type": "boolean",
       "default": false
     },
-    "order": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::order.order",
-      "inversedBy": "users_permissions_user"
+    "fullName": {
+      "type": "string"
     }
   }
 }

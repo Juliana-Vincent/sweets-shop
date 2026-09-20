@@ -3,7 +3,64 @@
     "home": "Home page",
     "mainMenu": "Main menu",
     "cart": "Cart",
-    "cartWithCount": "Cart, {count, plural, one {# item} other {# items}}"
+    "cartWithCount": "Cart, {count, plural, one {# item} other {# items}}",
+    "account": "My account",
+    "signIn": "Sign in"
+  },
+  "Auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "createAccount": "Create account",
+    "registerIntro": "We'll save your details so your next order is faster.",
+    "email": "Email",
+    "phone": "Phone",
+    "fullName": "Full name",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "terms": "I agree to the <link>terms and conditions</link>.",
+    "haveAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "submitting": "Sending…",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errors": {
+      "email": "Please enter a valid email.",
+      "phone": "Please enter a valid phone number.",
+      "fullName": "Please enter your full name.",
+      "password": "Password must be at least 8 characters.",
+      "terms": "You need to agree to the terms and conditions.",
+      "credentials": "Incorrect email or password.",
+      "taken": "An account with this email already exists.",
+      "invalid": "Please check the highlighted fields.",
+      "rate": "Too many attempts. Please try again in a moment.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "Account": {
+    "title": "My account",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "orders": "My orders",
+    "noOrders": "You don't have any orders yet.",
+    "browse": "Browse desserts",
+    "status": {
+      "awaiting_payment": "Awaiting payment",
+      "new": "Received",
+      "confirmed": "Confirmed",
+      "ready": "Ready for pickup",
+      "completed": "Picked up",
+      "cancelled": "Cancelled"
+    },
+    "payment": {
+      "unpaid": "Unpaid",
+      "paid": "Paid",
+      "refunded": "Refunded"
+    },
+    "method": {
+      "on_pickup": "Pay at pickup",
+      "card": "Paid by card"
+    }
   },
   "Catalog": {
     "title": "Our desserts",

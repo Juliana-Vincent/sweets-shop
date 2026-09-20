@@ -28,6 +28,7 @@ export type NewOrder = {
   customerLocale: string;
   marketingConsent: boolean;
   termsAcceptedAt: string;
+  user: number | null;
 };
 
 export type StoredOrder = NewOrder & {
@@ -127,4 +128,47 @@ export async function updateOrder(
   });
 
   if (!res.ok) throw new Error(`Strapi ${res.status} updating order: ${await res.text()}`);
+}
+
+export type OrderSummary = {
+  documentId: string;
+  orderNumber: string;
+  orderStatus: NewOrder["orderStatus"];
+  paymentStatus: NewOrder["paymentStatus"];
+  paymentMethod: NewOrder["paymentMethod"];
+  pickupDate: string;
+  pickupSlot: string | null;
+  total: number;
+  createdAt: string;
+  items: OrderItem[];
+};
+
+export async function getOrdersForUser(userId: number) {
+  const query = qs.stringify(
+    {
+      filters: { user: { id: { $eq: userId } } },
+      fields: [
+        "orderNumber",
+        "orderStatus",
+        "paymentStatus",
+        "paymentMethod",
+        "pickupDate",
+        "pickupSlot",
+        "total",
+      ],
+      populate: { items: true },
+      sort: ["createdAt:desc"],
+      pagination: { pageSize: 50 },
+    },
+    { encodeValuesOnly: true },
+  );
+
+  const res = await fetch(`${STRAPI_URL}/api/orders?${query}`, {
+    headers: headers(),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Strapi ${res.status} loading user orders: ${await res.text()}`);
+
+  const json = await res.json();
+  return (json.data as OrderSummary[]) ?? [];
 }

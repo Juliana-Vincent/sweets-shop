@@ -6,10 +6,12 @@ import StickyHeader from "./StickyHeader";
 import SmartLink from "./SmartLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 import CartButton from "./CartButton";
+import { getUser } from "@/lib/auth";
 
 export default async function Header({ global }: { global: Global | null }) {
   const t = await getTranslations("Header");
   const logoUrl = strapiMedia(global?.logo?.url);
+  const user = await getUser();
 
   return (
     <>
@@ -41,9 +43,20 @@ export default async function Header({ global }: { global: Global | null }) {
               <SmartLink key={link.id} link={link} className="hover:text-rose" />
             ))}
           </nav>
+          
 
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
+            <Link
+              href={user ? "/account" : "/login"}
+              aria-label={user ? t("account") : t("signIn")}
+              className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-line hover:bg-ribbon"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+              </svg>
+            </Link>
             <CartButton />
           </div>
         </div>

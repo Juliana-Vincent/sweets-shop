@@ -14,12 +14,13 @@ type Props = {
   slots: string[];
   pickupAddress: string | null;
   paymentCancelled: boolean;
+  defaults: { name: string; email: string; phone: string };
 };
 
 const inputClass =
   "h-14 w-full rounded-2xl border-[1.5px] border-line bg-milk px-4 text-base outline-none focus:border-rose aria-invalid:border-rose";
 
-export default function CheckoutForm({ rules, slots, pickupAddress, paymentCancelled }: Props) {
+export default function CheckoutForm({ rules, slots, pickupAddress, paymentCancelled, defaults }: Props) {
   const t = useTranslations("Checkout");
   const format = useFormatter();
   const locale = useLocale();
@@ -171,19 +172,19 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
 
           <div className="flex flex-col gap-1.5">
             <label htmlFor="name" className="font-medium">{t("name")}</label>
-            <input id="name" name="name" autoComplete="name" required maxLength={100} className={inputClass} {...aria("name")} />
+            <input id="name" name="name" autoComplete="name" required maxLength={100} defaultValue={defaults.name} className={inputClass} {...aria("name")} />
             {errorText("name")}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="email" className="font-medium">{t("email")}</label>
-              <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} className={inputClass} {...aria("email")} />
+              <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={defaults.email} className={inputClass} {...aria("email")} />
               {errorText("email")}
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="phone" className="font-medium">{t("phone")}</label>
-              <input id="phone" name="phone" type="tel" autoComplete="tel" required maxLength={20} className={inputClass} {...aria("phone")} />
+              <input id="phone" name="phone" type="tel" autoComplete="tel" required maxLength={20} defaultValue={defaults.phone} className={inputClass} {...aria("phone")} />
               {errorText("phone")}
             </div>
           </div>

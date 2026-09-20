@@ -28,3 +28,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
 }
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
