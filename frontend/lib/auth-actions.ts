@@ -1,5 +1,5 @@
 "use server";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 import { z } from "zod";
 import { hasLocale } from "next-intl";
 import { redirect } from "@/i18n/navigation";
@@ -10,7 +10,11 @@ import {
   setSession,
   strapiLogin,
   strapiRegister,
+  strapiForgotPassword,
+  strapiResetPassword,
+  RESET_EMAIL_COOKIE,
   type AuthError,
+  userExists,
 } from "@/lib/auth";
 
 export type AuthState = { error?: AuthError; fields?: string[] };
@@ -91,4 +95,64 @@ export async function logoutAction(formData: FormData) {
   const locale = localeOf(formData);
   await clearSession();
   redirect({ href: "/", locale });
+}
+
+const forgotSchema = z.object({ email: z.email().max(200) });
+
+const resetSchema = z.object({
+  code: z.string().min(10).max(500),
+  password: z.string().min(8).max(200),
+});
+
+export async function forgotPasswordAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const locale = localeOf(formData);
+
+  const parsed = forgotSchema.safeParse({ email: formData.get("email") });
+  if (!parsed.success) return { error: "invalid", fields: ["email"] };
+
+  if (!rateLimit(await clientKey("forgot"), 5).allowed) return { error: "rate" };
+
+  const email = parsed.data.email;
+
+  try {
+    if (!(await userExists(email))) return { error: "notFound", fields: ["email"] };
+    if (!(await strapiForgotPassword(email))) return { error: "generic" };
+  } catch (error) {
+    console.error(error);
+    return { error: "generic" };
+  }
+
+  const store = await cookies();
+  store.set(RESET_EMAIL_COOKIE, email, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 10,
+  });
+
+  redirect({ href: "/forgot-password/sent", locale });
+  return {};
+}
+
+export async function resetPasswordAction(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const locale = localeOf(formData);
+
+  const parsed = resetSchema.safeParse({
+    code: formData.get("code"),
+    password: formData.get("password"),
+  });
+
+  if (!parsed.success) {
+    return { error: "invalid", fields: Object.keys(z.flattenError(parsed.error).fieldErrors) };
+  }
+
+  if (!rateLimit(await clientKey("reset"), 5).allowed) return { error: "rate" };
+
+  const result = await strapiResetPassword(parsed.data.code, parsed.data.password);
+  if (!result.ok) return { error: result.error };
+
+  await setSession(result.jwt);
+  redirect({ href: "/account", locale });
+  return {};
 }

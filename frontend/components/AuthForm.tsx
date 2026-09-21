@@ -135,8 +135,11 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           </button>
         </div>
 
-        {isRegister && <p className="text-sm text-cocoa-soft">{t("passwordHint")}</p>}
-        {errorText("password")}
+        {!isRegister && (
+          <Link href="/forgot-password" className="-mt-2 self-start text-sm font-semibold text-rose underline underline-offset-4">
+            {t("forgotPassword")}
+          </Link>
+        )}
       </div>
 
       {isRegister && (

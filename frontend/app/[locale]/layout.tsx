@@ -1,4 +1,4 @@
-import { Fraunces, Figtree } from "next/font/google";
+import { Fraunces, Figtree, Lora, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -20,6 +20,18 @@ const figtree = Figtree({
   variable: "--font-figtree",
 });
 
+const lora = Lora({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-lora",
+  preload: false,
+});
+
+const nunito = Nunito({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-nunito",
+  preload: false,
+});
+
 export default async function LocaleLayout({
   children,
   params,
@@ -33,7 +45,11 @@ export default async function LocaleLayout({
   const global = await getGlobal(locale);
 
   return (
-    <html lang={locale} className={`${fraunces.variable} ${figtree.variable}`}>
+    <html lang={locale}
+      className={`${fraunces.variable} ${figtree.variable} ${lora.variable} ${nunito.variable} ${
+        locale === "uk" ? "locale-uk" : ""
+      }`}
+    >
       <body className="flex min-h-dvh flex-col">
         <CartHydration />
         <NextIntlClientProvider>
@@ -45,3 +61,4 @@ export default async function LocaleLayout({
     </html>
   );
 }
+

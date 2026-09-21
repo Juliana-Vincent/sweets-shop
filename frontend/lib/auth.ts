@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 
 const STRAPI_URL = process.env.STRAPI_URL!;
 const COOKIE = "sm_session";
+export const RESET_EMAIL_COOKIE = "sm_reset_email";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days, same as Strapi's JWT
 
 export type SessionUser = {
@@ -51,7 +52,7 @@ export const getUser = cache(async (): Promise<SessionUser | null> => {
   return (await res.json()) as SessionUser;
 });
 
-export type AuthError = "credentials" | "taken" | "invalid" | "rate" | "generic";
+export type AuthError = "credentials" | "taken" | "invalid" | "rate" | "code" | "notFound" | "generic";
 
 type StrapiAuthResponse = {
   jwt?: string;
@@ -100,4 +101,47 @@ export async function strapiRegister(
   const lower = message.toLowerCase();
   const alreadyTaken = lower.includes("taken") || lower.includes("already");
   return { ok: false as const, error: (alreadyTaken ? "taken" : "generic") as AuthError };
+}
+
+export async function strapiForgotPassword(email: string) {
+  const res = await fetch(`${STRAPI_URL}/api/auth/forgot-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) console.error(`Strapi forgot-password failed: ${await res.text()}`);
+  return res.ok;
+}
+
+export async function userExists(email: string) {
+  const params = new URLSearchParams({
+    "filters[email][$eqi]": email,
+    "fields[0]": "id",
+    "pagination[limit]": "1",
+  });
+
+  const res = await fetch(`${STRAPI_URL}/api/users?${params}`, {
+    headers: { Authorization: `Bearer ${process.env.STRAPI_ORDERS_TOKEN}` },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Strapi ${res.status} checking user: ${await res.text()}`);
+
+  const users = (await res.json()) as unknown[];
+  return users.length > 0;
+}
+
+export async function strapiResetPassword(code: string, password: string) {
+  const { ok, json } = await authRequest("reset-password", {
+    code,
+    password,
+    passwordConfirmation: password,
+  });
+
+  if (ok && json.jwt) return { ok: true as const, jwt: json.jwt };
+
+  const message = json.error?.message ?? "unknown error";
+  console.error(`Strapi reset-password failed: ${message}`);
+  return { ok: false as const, error: "code" as AuthError };
 }

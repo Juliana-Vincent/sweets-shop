@@ -3,6 +3,12 @@ import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
+const labels: Record<string, { short: string; name: string }> = {
+  cs: { short: "CZ", name: "Čeština" },
+  en: { short: "EN", name: "English" },
+  uk: { short: "UA", name: "Українська" },
+};
+
 export default function LanguageSwitcher() {
   const locale = useLocale();
   const pathname = usePathname();
@@ -14,13 +20,13 @@ export default function LanguageSwitcher() {
         <button
           key={l}
           type="button"
+          lang={l}
           onClick={() => router.replace(pathname, { locale: l })}
+          aria-label={labels[l].name}
           aria-current={l === locale ? "true" : undefined}
-          className={`h-9 min-w-10 rounded-full uppercase ${
-            l === locale ? "bg-cocoa text-milk" : "text-cocoa"
-          }`}
+          className={`h-9 min-w-10 rounded-full ${l === locale ? "bg-cocoa text-milk" : "text-cocoa"}`}
         >
-          {l}
+          {labels[l].short}
         </button>
       ))}
     </div>
