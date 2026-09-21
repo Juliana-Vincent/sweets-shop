@@ -19,6 +19,9 @@
     },
     "lineTotal": {
       "type": "decimal"
+    },
+    "variantLabel": {
+      "type": "string"
     }
   },
   "config": {}

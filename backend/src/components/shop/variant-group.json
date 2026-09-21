@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shop_variant_groups",
+  "info": {
+    "displayName": "VariantGroup"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "options": {
+      "type": "component",
+      "component": "shop.variant-option",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

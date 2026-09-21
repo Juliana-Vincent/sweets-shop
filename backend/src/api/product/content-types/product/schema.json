@@ -109,6 +109,16 @@
           "localized": true
         }
       }
+    },
+    "variantGroups": {
+      "type": "component",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "component": "shop.variant-group",
+      "repeatable": true
     }
   }
 }

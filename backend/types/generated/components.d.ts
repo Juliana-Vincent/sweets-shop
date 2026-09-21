@@ -133,6 +133,30 @@ export interface ShopPickupSlot extends Struct.ComponentSchema {
   };
 }
 
+export interface ShopVariantGroup extends Struct.ComponentSchema {
+  collectionName: 'components_shop_variant_groups';
+  info: {
+    displayName: 'VariantGroup';
+  };
+  attributes: {
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    options: Schema.Attribute.Component<'shop.variant-option', true>;
+  };
+}
+
+export interface ShopVariantOption extends Struct.ComponentSchema {
+  collectionName: 'components_shop_variant_options';
+  info: {
+    displayName: 'VariantOption';
+  };
+  attributes: {
+    available: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    priceOverride: Schema.Attribute.Decimal;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -147,6 +171,8 @@ declare module '@strapi/strapi' {
       'shared.step': SharedStep;
       'shop.closed-date': ShopClosedDate;
       'shop.pickup-slot': ShopPickupSlot;
+      'shop.variant-group': ShopVariantGroup;
+      'shop.variant-option': ShopVariantOption;
     }
   }
 }

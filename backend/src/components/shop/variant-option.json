@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shop_variant_options",
+  "info": {
+    "displayName": "VariantOption"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "priceOverride": {
+      "type": "decimal"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "available": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "config": {}
+}
