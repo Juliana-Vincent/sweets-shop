@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   --color-blush: #F9EAE3;
@@ -37,4 +38,26 @@ input::-ms-clear {
 .locale-uk {
   --font-display: var(--font-lora), Georgia, serif;
   --font-sans: var(--font-nunito), sans-serif;
+}
+
+.prose-sweet {
+  --tw-prose-body: var(--color-cocoa-soft);
+  --tw-prose-headings: var(--color-cocoa);
+  --tw-prose-links: var(--color-rose);
+  --tw-prose-bold: var(--color-cocoa);
+  --tw-prose-quotes: var(--color-cocoa);
+  --tw-prose-quote-borders: var(--color-ribbon);
+  --tw-prose-bullets: var(--color-rose);
+  --tw-prose-counters: var(--color-rose);
+  --tw-prose-hr: var(--color-line);
+}
+
+.prose-sweet :where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100;
+}
+
+.prose-sweet :where(img) {
+  border-radius: 1.5rem;
 }

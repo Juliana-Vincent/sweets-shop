@@ -196,5 +196,15 @@
       "paymentCard": "Paid by card.",
       "questions": "Any questions? Just reply to this email."
     }
+  },
+  "Articles": {
+    "title": "From our kitchen",
+    "intro": "Recipes, news and the stories behind our desserts.",
+    "empty": "No articles yet.",
+    "back": "All articles",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
   }
 }

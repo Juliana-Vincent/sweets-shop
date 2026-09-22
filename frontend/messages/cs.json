@@ -208,5 +208,15 @@
       "paidCard": "Zaplaceno kartou",
       "onPickup": "Při odběru"
     }
+  },
+  "Articles": {
+    "title": "Z naší cukrárny",
+    "intro": "Recepty, novinky a příběhy za našimi dezerty.",
+    "empty": "Zatím tu nejsou žádné články.",
+    "back": "Všechny články",
+    "pagination": "Stránkování",
+    "previous": "Předchozí",
+    "next": "Další",
+    "pageOf": "Strana {page} z {total}"
   }
 }

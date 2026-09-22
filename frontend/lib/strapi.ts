@@ -168,36 +168,35 @@ export type Section =
 
 export type Homepage = { sections: Section[] };
 
-export function getHomepage(locale: string) {
-  const query = qs.stringify(
-    {
+const SECTIONS_POPULATE = {
+  on: {
+    "sections.hero": { populate: "*" },
+    "sections.category-grid": {
+      populate: { categories: { populate: ["image"] } },
+    },
+    "sections.product-row": {
       populate: {
-        sections: {
-          on: {
-            "sections.hero": { populate: "*" },
-            "sections.category-grid": {
-              populate: { categories: { populate: ["image"] } },
-            },
-            "sections.product-row": {
-              populate: {
-                products: {
-                  fields: ["name", "slug", "price", "weight", "available"],
-                  populate: ["images"],
-                },
-                link: true,
-              },
-            },
-            "sections.gift-banner": { populate: "*" },
-            "sections.steps": { populate: "*" },
-          },
+        products: {
+          fields: ["name", "slug", "price", "weight", "available"],
+          populate: ["images"],
         },
+        link: true,
       },
     },
+    "sections.gift-banner": { populate: "*" },
+    "sections.steps": { populate: "*" },
+  },
+};
+
+export function getHomepage(locale: string) {
+  const query = qs.stringify(
+    { populate: { sections: SECTIONS_POPULATE } },
     { encodeValuesOnly: true },
   );
 
   return strapiFetch<Homepage>("homepage", query, locale);
 }
+
 export function getCategories(locale: string) {
   const query = qs.stringify(
     {
@@ -279,4 +278,72 @@ export async function getLocalizedSlugs(collection: string, documentId: string) 
     }),
   );
   return Object.fromEntries(entries) as Record<string, string | null>;
+}
+
+export type ArticleListItem = {
+  id: number;
+  documentId: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  publishedAt: string;
+  cover: StrapiImage | null;
+};
+
+export type Article = ArticleListItem & {
+  content: BlocksContent | string | null;
+};
+
+export async function getArticles(locale: string, page = 1, pageSize = 9) {
+  const query = qs.stringify(
+    {
+      fields: ["title", "slug", "excerpt", "publishedAt"],
+      populate: { cover: true },
+      sort: ["publishedAt:desc"],
+      pagination: { page, pageSize },
+    },
+    { encodeValuesOnly: true },
+  );
+
+  const res = await fetch(`${STRAPI_URL}/api/articles?locale=${locale}&${query}`, {
+    headers: { Authorization: `Bearer ${TOKEN}` },
+    next: { revalidate: 60, tags: ["strapi"] },
+  });
+  if (!res.ok) throw new Error(`Strapi ${res.status} on /articles`);
+
+  const json = await res.json();
+  return {
+    articles: (json.data ?? []) as ArticleListItem[],
+    pageCount: (json.meta?.pagination?.pageCount as number) ?? 1,
+  };
+}
+
+export async function getArticle(locale: string, slug: string) {
+  const query = qs.stringify(
+    {
+      filters: { slug: { $eq: slug } },
+      populate: { cover: true },
+    },
+    { encodeValuesOnly: true },
+  );
+
+  const articles = await strapiFetch<Article[]>("articles", query, locale);
+  return articles?.[0] ?? null;
+}
+
+export type AboutPage = {
+  title: string;
+  intro: string | null;
+  image: StrapiImage | null;
+  content: BlocksContent | string | null;
+  sections: Section[] | null;
+};
+
+export function getAboutPage(locale: string) {
+  const query = qs.stringify(
+    { populate: { image: true, sections: SECTIONS_POPULATE } },
+    { encodeValuesOnly: true },
+  );
+
+  return strapiFetch<AboutPage>("about-page", query, locale);
 }
