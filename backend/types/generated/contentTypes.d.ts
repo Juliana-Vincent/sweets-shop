@@ -837,6 +837,12 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    variantGroups: Schema.Attribute.Component<'shop.variant-group', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     weight: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {

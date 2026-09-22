@@ -2,6 +2,7 @@
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { useAlternates } from "@/lib/alternates-store";
 
 const labels: Record<string, { short: string; name: string }> = {
   cs: { short: "CZ", name: "Čeština" },
@@ -13,6 +14,16 @@ export default function LanguageSwitcher() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const alternates = useAlternates((s) => s.alternates);
+  const fallback = useAlternates((s) => s.fallback);
+
+  function switchTo(target: string) {
+    if (alternates) {
+      router.replace(alternates[target] ?? fallback ?? "/", { locale: target });
+      return;
+    }
+    router.replace(pathname, { locale: target });
+  }
 
   return (
     <div className="flex gap-0.5 rounded-full bg-milk p-0.5 text-[13px] font-semibold">
@@ -21,7 +32,7 @@ export default function LanguageSwitcher() {
           key={l}
           type="button"
           lang={l}
-          onClick={() => router.replace(pathname, { locale: l })}
+          onClick={() => switchTo(l)}
           aria-label={labels[l].name}
           aria-current={l === locale ? "true" : undefined}
           className={`h-9 min-w-10 rounded-full ${l === locale ? "bg-cocoa text-milk" : "text-cocoa"}`}

@@ -11,6 +11,7 @@ export type OrderItem = {
   unitPrice: number;
   quantity: number;
   lineTotal: number;
+  variantLabel: string | null;
 };
 
 export type NewOrder = {

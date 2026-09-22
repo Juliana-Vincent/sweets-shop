@@ -102,7 +102,8 @@
     "subtotal": "Mezisoučet",
     "pickupNote": "Den a čas odběru vyberete v dalším kroku.",
     "checkout": "Pokračovat k objednávce",
-    "each": "{price} / ks"
+    "each": "{price} / ks",
+    "variantUnavailable": "Tato varianta už není dostupná."
   },
   "Product": {
     "home": "Domů",

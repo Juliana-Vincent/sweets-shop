@@ -22,6 +22,7 @@ export interface OrderOrderItem extends Struct.ComponentSchema {
     productName: Schema.Attribute.String;
     quantity: Schema.Attribute.Integer;
     unitPrice: Schema.Attribute.Decimal;
+    variantLabel: Schema.Attribute.String;
   };
 }
 

@@ -2,9 +2,12 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import RichText from "@/components/RichText";
 import { Link } from "@/i18n/navigation";
-import { getProduct, strapiMedia } from "@/lib/strapi";
+import { getProduct, getLocalizedSlugs, strapiMedia } from "@/lib/strapi";
+import { buildAlternates, toLanguages } from "@/lib/alternates";
+import SetAlternates from "@/components/SetAlternates";
 import ProductGallery from "@/components/ProductGallery";
 import AddToCart from "@/components/AddToCart";
+
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -14,9 +17,15 @@ export async function generateMetadata({ params }: Props) {
   if (!product) return {};
 
   const image = strapiMedia(product.images?.[0]?.url);
+  const alternates = buildAlternates(
+    await getLocalizedSlugs("products", product.documentId),
+    (s) => ({ pathname: `/products/${s}` }),
+  );
+
   return {
     title: `${product.name} | Sweet Moment`,
     openGraph: image ? { images: [image] } : undefined,
+    alternates: { languages: toLanguages(alternates) },
   };
 }
 
@@ -24,6 +33,11 @@ export default async function ProductPage({ params }: Props) {
   const { locale, slug } = await params;
   const product = await getProduct(locale, slug);
   if (!product) notFound();
+  
+  const alternates = buildAlternates(
+    await getLocalizedSlugs("products", product.documentId),
+    (slug) => ({ pathname: `/products/${slug}` }),
+  );
 
   const t = await getTranslations("Product");
   const format = await getFormatter();
@@ -35,7 +49,7 @@ export default async function ProductPage({ params }: Props) {
   const allergens = [...(product.allergens ?? [])].sort((a, b) => a.code - b.code);
 
   return (
-    <div className="mx-auto max-w-360 px-6 pb-24 pt-4 md:px-24">
+    <><div className="mx-auto max-w-360 px-6 pb-24 pt-4 md:px-24">
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap gap-2 text-sm text-cocoa-soft md:mb-8">
         <Link href="/" className="hover:text-rose">{t("home")}</Link>
         <span aria-hidden="true">/</span>
@@ -80,7 +94,7 @@ export default async function ProductPage({ params }: Props) {
           )}
 
           {/* The cart gets wired up in Phase 2 */}
-          <AddToCart documentId={product.documentId} available={product.available} />
+          <AddToCart product={product} />
 
           {product.leadTimeDays ? (
             <p className="rounded-3xl bg-milk px-5 py-4 text-cocoa-soft">
@@ -123,5 +137,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </div>
     </div>
+    <SetAlternates alternates={alternates} fallback={{ pathname: "/products" }} />
+    </>
   );
 }

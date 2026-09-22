@@ -32,6 +32,10 @@ const nunito = Nunito({
   preload: false,
 });
 
+export const metadata = {
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+};
+
 export default async function LocaleLayout({
   children,
   params,

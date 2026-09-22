@@ -3,12 +3,13 @@ import { after } from "next/server";
 import { z } from "zod";
 import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
-import { getProductsByIds, getShopSettings, type Product } from "@/lib/strapi";
+import { getProductsByIds, getShopSettings } from "@/lib/strapi";
 import { getPickupDates, toPickupRules } from "@/lib/pickup";
 import { countOrdersForDate, createOrder, updateOrder, type NewOrder } from "@/lib/orders";
 import { sendOrderConfirmation, sendOwnerNotification } from "@/lib/email";
 import { getUser } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
+import { resolveVariant } from "@/lib/variants";
 
 export type PlaceOrderResult =
   | { ok: true; orderNumber: string; redirectUrl: string | null }
@@ -20,6 +21,16 @@ const schema = z.object({
     .array(
       z.object({
         documentId: z.string().regex(/^[a-z0-9]{10,40}$/i),
+        variant: z
+          .array(
+            z.object({
+              groupId: z.number().int(),
+              optionId: z.number().int(),
+              groupName: z.string().max(100),
+              label: z.string().max(100),
+            }),
+          )
+          .max(10),
         quantity: z.number().int().min(1).max(20),
       }),
     )
@@ -57,27 +68,26 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   try {
     const sessionUser = await getUser();
 
-    // Merge duplicate lines
-    const quantities = new Map<string, number>();
-    for (const item of data.items) {
-      quantities.set(item.documentId, Math.min(20, (quantities.get(item.documentId) ?? 0) + item.quantity));
-    }
-
-    const [settings, products] = await Promise.all([
+    const [products, settings] = await Promise.all([
+      getProductsByIds(data.locale, [...new Set(data.items.map((i) => i.documentId))]),
       getShopSettings(),
-      getProductsByIds(data.locale, [...quantities.keys()]),
     ]);
     if (!settings || !products) return { ok: false, error: "generic" };
 
-    // Prices and availability always come from Strapi, never from the browser
-    const lines: { product: Product; quantity: number }[] = [];
-    for (const [documentId, quantity] of quantities) {
-      const product = products.find((p) => p.documentId === documentId);
-      if (!product || !product.available) return { ok: false, error: "unavailable" };
-      lines.push({ product, quantity });
-    }
+    const lines = data.items.map((line) => {
+      const product = products.find((p) => p.documentId === line.documentId);
+      if (!product) return null;
+      const resolved = resolveVariant(product, line.variant);
+      return { product, quantity: line.quantity, resolved, variant: line.variant };
+    });
 
-    const leadTime = Math.max(0, ...lines.map((l) => l.product.leadTimeDays ?? 0));
+    if (lines.some((l) => l === null || !l.resolved.available)) {
+      return { ok: false, error: "unavailable" };
+    }
+    const validLines = lines as NonNullable<(typeof lines)[number]>[];
+
+    const leadTime = Math.max(0, ...validLines.map((l) => l.product.leadTimeDays ?? 0));
+
     const allowedDates = getPickupDates(toPickupRules(settings), leadTime);
     if (!allowedDates.includes(data.pickupDate)) {
       return { ok: false, error: "date", fields: ["pickupDate"] };
@@ -95,12 +105,14 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
       }
     }
 
-    const items = lines.map(({ product, quantity }) => ({
+        
+    const items = validLines.map(({ product, quantity, resolved, variant }) => ({
       productDocumentId: product.documentId,
       productName: product.name,
-      unitPrice: product.price,
+      variantLabel: variant.length > 0 ? resolved.label : null,
+      unitPrice: resolved.price,
       quantity,
-      lineTotal: product.price * quantity,
+      lineTotal: resolved.price * quantity,
     }));
 
     const isCard = data.paymentMethod === "card";
@@ -155,7 +167,9 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
             price_data: {
               currency: "czk",
               unit_amount: Math.round(i.unitPrice * 100), // Stripe counts in haléře
-              product_data: { name: i.productName },
+              product_data: {
+                name: i.variantLabel ? `${i.productName} (${i.variantLabel})` : i.productName,
+              },
             },
           })),
           metadata: { orderNumber },

@@ -4,8 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useCart, useCartHydrated } from "@/lib/cart-store";
-import type { CartProduct } from "@/lib/cart-types";
-import { loadCartProducts } from "@/app/[locale]/cart/actions";
+import { loadCartLines, type ResolvedCartLine } from "@/app/[locale]/cart/actions";
 import QuantityStepper from "./QuantityStepper";
 
 export default function CartView() {
@@ -17,27 +16,30 @@ export default function CartView() {
   const items = useCart((s) => s.items);
   const setQuantity = useCart((s) => s.setQuantity);
   const remove = useCart((s) => s.remove);
-
-  const [products, setProducts] = useState<Record<string, CartProduct>>({});
+  
+  const [lines, setLines] = useState<ResolvedCartLine[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [, startTransition] = useTransition();
 
-  // Reload only when the set of products or the language changes, not the quantities
-  const idsKey = items.map((i) => i.documentId).sort().join(",");
+  const itemsKey = items.map((i) => i.lineId).sort().join(",");
 
   useEffect(() => {
-    if (!hydrated || !idsKey) return;
+    if (!hydrated) return;
+    if (items.length === 0) {
+      setLines([]);
+      setLoaded(true);
+      return;
+    }
     startTransition(async () => {
-      const result = await loadCartProducts(locale, idsKey.split(","));
-      setProducts(Object.fromEntries(result.map((p) => [p.documentId, p])));
+      setLines(await loadCartLines(locale, useCart.getState().items));
       setLoaded(true);
     });
-  }, [hydrated, idsKey, locale]);
+  }, [hydrated, itemsKey, locale]);
 
   const money = (value: number) =>
     format.number(value, { style: "currency", currency: "CZK", maximumFractionDigits: 0 });
 
-  if (!hydrated || (idsKey && !loaded)) {
+  if (!hydrated || (itemsKey && !loaded)) {
     return <p className="py-16 text-cocoa-soft">{t("loading")}</p>;
   }
 
@@ -54,19 +56,19 @@ export default function CartView() {
       </div>
     );
   }
+  const displayLines = lines.map(({ line, product }) => ({ item: line, product }));
 
-  const lines = items.map((item) => ({ item, product: products[item.documentId] }));
-  const subtotal = lines.reduce(
+  const subtotal = displayLines.reduce(
     (sum, { item, product }) => (product?.available ? sum + product.price * item.quantity : sum),
     0,
   );
-  const hasProblems = lines.some(({ product }) => !product || !product.available);
+  const hasProblems = displayLines.some(({ product }) => !product || !product.available);
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-14">
       <ul className="flex flex-col divide-y divide-line border-y border-line">
-        {lines.map(({ item, product }) => (
-          <li key={item.documentId} className="flex gap-4 py-5 md:gap-6">
+        {displayLines.map(({ item, product }) => (
+          <li key={item.lineId} className="flex gap-4 py-5 md:gap-6">
             <div className="relative h-28 w-22 shrink-0 overflow-hidden rounded-full bg-ribbon md:h-32 md:w-24">
               {product?.image && (
                 <Image
@@ -109,12 +111,12 @@ export default function CartView() {
                   <QuantityStepper
                     size="sm"
                     value={item.quantity}
-                    onChange={(q) => setQuantity(item.documentId, q)}
+                    onChange={(q) => setQuantity(item.lineId, q)}
                   />
                 )}
                 <button
                   type="button"
-                  onClick={() => remove(item.documentId)}
+                  onClick={() => remove(item.lineId)}
                   className="text-sm font-semibold text-rose underline-offset-4 hover:underline"
                 >
                   {t("remove")}

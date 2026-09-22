@@ -102,7 +102,8 @@
     "subtotal": "Subtotal",
     "pickupNote": "You'll choose the pickup day and time in the next step.",
     "checkout": "Continue to checkout",
-    "each": "{price} each"
+    "each": "{price} each",
+    "variantUnavailable": "This variant is no longer available."
   },
   "Product": {
     "home": "Home",

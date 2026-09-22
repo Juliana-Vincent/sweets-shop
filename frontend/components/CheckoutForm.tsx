@@ -4,9 +4,8 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useCart, useCartHydrated } from "@/lib/cart-store";
-import type { CartProduct } from "@/lib/cart-types";
 import { getPickupDates, type PickupRules } from "@/lib/pickup";
-import { loadCartProducts } from "@/app/[locale]/cart/actions";
+import { loadCartLines, type ResolvedCartLine } from "@/app/[locale]/cart/actions";
 import { placeOrder } from "@/app/[locale]/checkout/actions";
 
 type Props = {
@@ -20,6 +19,8 @@ type Props = {
 const inputClass =
   "h-14 w-full rounded-2xl border-[1.5px] border-line bg-milk px-4 text-base outline-none focus:border-rose aria-invalid:border-rose";
 
+const selectArrow = `appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234A2A22' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")] bg-[position:right_16px_center] bg-no-repeat pr-12`;
+
 export default function CheckoutForm({ rules, slots, pickupAddress, paymentCancelled, defaults }: Props) {
   const t = useTranslations("Checkout");
   const format = useFormatter();
@@ -30,33 +31,36 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
   const items = useCart((s) => s.items);
   const clear = useCart((s) => s.clear);
 
-  const [products, setProducts] = useState<Record<string, CartProduct> | null>(null);
+  const [lines, setLines] = useState<ResolvedCartLine[] | null>(null);
   const [fieldErrors, setFieldErrors] = useState<string[]>([]);
   const [formError, setFormError] = useState<string | null>(null);
   const [placed, setPlaced] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"card" | "on_pickup">("card");
   const [pending, startTransition] = useTransition();
 
-  const idsKey = items.map((i) => i.documentId).sort().join(",");
+  // Reload only when lines are added or removed, not when quantities change
+  const linesKey = items.map((i) => i.lineId).sort().join(",");
 
   useEffect(() => {
-    if (!hydrated || !idsKey) return;
+    if (!hydrated || !linesKey) return;
     let cancelled = false;
 
-    loadCartProducts(locale, idsKey.split(",")).then((result) => {
-      if (!cancelled) setProducts(Object.fromEntries(result.map((p) => [p.documentId, p])));
+    loadCartLines(locale, useCart.getState().items).then((result) => {
+      if (!cancelled) setLines(result);
     });
 
     return () => {
       cancelled = true;
     };
-  }, [hydrated, idsKey, locale]);
+  }, [hydrated, linesKey, locale]);
 
-  const lines = useMemo(
-    () => items.map((item) => ({ item, product: products?.[item.documentId] })),
-    [items, products],
-  );
-  const leadTime = Math.max(0, ...lines.map(({ product }) => product?.leadTimeDays ?? 0));
+  // Pair current quantities with the loaded product data
+  const view = useMemo(() => {
+    const byLine = new Map((lines ?? []).map((l) => [l.line.lineId, l.product]));
+    return items.map((item) => ({ item, product: byLine.get(item.lineId) ?? null }));
+  }, [items, lines]);
+
+  const leadTime = Math.max(0, ...view.map(({ product }) => product?.leadTimeDays ?? 0));
   const dates = useMemo(() => getPickupDates(rules, leadTime), [rules, leadTime]);
 
   const money = (value: number) =>
@@ -91,7 +95,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
     startTransition(async () => {
       const result = await placeOrder({
         locale,
-        items,
+        items: items.map(({ documentId, variant, quantity }) => ({ documentId, variant, quantity })),
         name: String(fd.get("name") ?? ""),
         email: String(fd.get("email") ?? ""),
         phone: String(fd.get("phone") ?? ""),
@@ -108,6 +112,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
         setPlaced(true);
 
         if (result.redirectUrl) {
+          // Card: the cart stays until payment succeeds
           window.location.assign(result.redirectUrl);
           return;
         }
@@ -130,7 +135,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
     );
   }
 
-  if (!hydrated || (idsKey && !products)) {
+  if (!hydrated || (linesKey && !lines)) {
     return <p className="py-16 text-cocoa-soft">{t("loading")}</p>;
   }
 
@@ -148,7 +153,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
     );
   }
 
-  if (lines.some(({ product }) => !product?.available)) {
+  if (view.some(({ product }) => !product?.available)) {
     return (
       <div className="flex flex-col items-center gap-6 rounded-[36px] bg-milk px-6 py-20 text-center">
         <p className="font-display text-3xl">{t("fixCart")}</p>
@@ -162,7 +167,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
     );
   }
 
-  const total = lines.reduce((sum, { item, product }) => sum + (product?.price ?? 0) * item.quantity, 0);
+  const total = view.reduce((sum, { item, product }) => sum + (product?.price ?? 0) * item.quantity, 0);
 
   return (
     <form onSubmit={onSubmit} className="relative grid items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-14">
@@ -204,7 +209,14 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
           ) : (
             <div className="flex flex-col gap-1.5">
               <label htmlFor="pickupDate" className="font-medium">{t("date")}</label>
-              <select id="pickupDate" name="pickupDate" required defaultValue="" className={`${inputClass} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234A2A22' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")] bg-position-[right_16px_center] bg-no-repeat pr-12`} {...aria("pickupDate")}>
+              <select
+                id="pickupDate"
+                name="pickupDate"
+                required
+                defaultValue=""
+                className={`${inputClass} ${selectArrow}`}
+                {...aria("pickupDate")}
+              >
                 <option value="" disabled>{t("datePlaceholder")}</option>
                 {dates.map((date) => (
                   <option key={date} value={date}>{dateLabel(date)}</option>
@@ -230,6 +242,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
             {errorText("pickupSlot")}
           </fieldset>
         </fieldset>
+
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-4 font-display text-3xl">{t("paymentMethod")}</legend>
 
@@ -309,9 +322,9 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
         <h2 className="font-display text-3xl">{t("summary")}</h2>
 
         <ul className="flex flex-col gap-4">
-          {lines.map(({ item, product }) =>
+          {view.map(({ item, product }) =>
             product ? (
-              <li key={item.documentId} className="flex items-center gap-3">
+              <li key={item.lineId} className="flex items-center gap-3">
                 <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-full bg-ribbon">
                   {product.image && <Image src={product.image.url} alt="" fill sizes="48px" className="object-cover" />}
                 </div>

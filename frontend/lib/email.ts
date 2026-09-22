@@ -58,7 +58,9 @@ function itemsTable(order: OrderEmail, money: (v: number) => string, totalLabel:
   const rows = order.items
     .map(
       (i) => `<tr>
-        <td style="padding:8px 0;border-bottom:1px solid #EACFC6;">${esc(i.productName)} × ${i.quantity}</td>
+        <td style="padding:8px 0;border-bottom:1px solid #EACFC6;">
+          ${esc(i.productName)}${i.variantLabel ? ` — ${esc(i.variantLabel)}` : ""} × ${i.quantity}
+        </td>
         <td style="padding:8px 0;border-bottom:1px solid #EACFC6;text-align:right;white-space:nowrap;">${money(i.lineTotal)}</td>
       </tr>`,
     )

@@ -85,7 +85,8 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
                 {order.items.map((item, i) => (
                   <li key={i} className="flex justify-between gap-4">
                     <span>
-                      {item.productName} × {item.quantity}
+                      {item.productName}
+                      {item.variantLabel ? ` — ${item.variantLabel}` : ""} × {item.quantity}
                     </span>
                     <span className="whitespace-nowrap">{money(item.lineTotal)}</span>
                   </li>

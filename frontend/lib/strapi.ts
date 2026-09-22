@@ -1,6 +1,8 @@
 import "server-only";
 import qs from "qs";
 import type { BlocksContent } from "@strapi/blocks-react-renderer";
+export { strapiMedia } from "./media";
+import { routing } from "@/i18n/routing";
 
 const STRAPI_URL = process.env.STRAPI_URL!;
 const TOKEN = process.env.STRAPI_API_TOKEN!;
@@ -29,36 +31,9 @@ export type Global = {
   copyright: string | null;
 };
 
-async function strapiFetch<T>(path: string, query: string, locale?: string): Promise<T | null> {
-  const params = [locale ? `locale=${locale}` : "", query].filter(Boolean).join("&");
-
-  const res = await fetch(`${STRAPI_URL}/api/${path}?${params}`, {
-    headers: { Authorization: `Bearer ${TOKEN}` },
-    next: { revalidate: 60, tags: ["strapi"] },
-  });
-
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`Strapi ${res.status} on /${path}`);
-
-  const json = await res.json();
-  return json.data ?? null;
-}
-
-export function strapiMedia(url?: string | null) {
-  if (!url) return null;
-  return url.startsWith("http") ? url : `${STRAPI_URL}${url}`;
-}
-
-export function getGlobal(locale: string) {
-  return strapiFetch<Global>(
-    "global",
-    "populate[logo]=true&populate[navLinks]=true&populate[footerColumns][populate][links]=true",
-    locale,
-  );
-}
-
 export type Category = {
   id: number;
+  documentId: string;
   name: string;
   slug: string;
   image: StrapiImage | null;
@@ -74,7 +49,46 @@ export type Product = {
   available: boolean;
   leadTimeDays: number | null;
   images: StrapiImage[] | null;
+  variantGroups: VariantGroup[];
 };
+
+export type VariantOption = {
+  id: number;
+  label: string;
+  priceOverride: number | null;
+  image: StrapiImage | null;
+  available: boolean;
+};
+
+export type VariantGroup = {
+  id: number;
+  name: string;
+  options: VariantOption[];
+};
+
+
+async function strapiFetch<T>(path: string, query: string, locale?: string): Promise<T | null> {
+  const params = [locale ? `locale=${locale}` : "", query].filter(Boolean).join("&");
+
+  const res = await fetch(`${STRAPI_URL}/api/${path}?${params}`, {
+    headers: { Authorization: `Bearer ${TOKEN}` },
+    next: { revalidate: 60, tags: ["strapi"] },
+  });
+
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Strapi ${res.status} on /${path}`);
+
+  const json = await res.json();
+  return json.data ?? null;
+}
+
+export function getGlobal(locale: string) {
+  return strapiFetch<Global>(
+    "global",
+    "populate[logo]=true&populate[navLinks]=true&populate[footerColumns][populate][links]=true",
+    locale,
+  );
+}
 
 export type HeroSection = {
   __component: "sections.hero";
@@ -84,6 +98,22 @@ export type HeroSection = {
   image: StrapiImage | null;
   primaryButton: StrapiLink | null;
   secondaryButton: StrapiLink | null;
+};
+
+export type ShopSettings = {
+  pickupAddress: string | null;
+  minLeadTimeDays: number | null;
+  bookingWindowDays: number | null;
+  maxOrdersPerDay: number | null;
+  pickupMonday: boolean;
+  pickupTuesday: boolean;
+  pickupWednesday: boolean;
+  pickupThursday: boolean;
+  pickupFriday: boolean;
+  pickupSaturday: boolean;
+  pickupSunday: boolean;
+  pickupSlots: { id: number; label: string }[];
+  closedDates: { id: number; date: string }[];
 };
 
 export type CategoryGridSection = {
@@ -109,6 +139,17 @@ export type GiftBannerSection = {
   text: string | null;
   images: StrapiImage[] | null;
   button: StrapiLink | null;
+};
+ 
+export type Allergen = { id: number; name: string; code: number };
+
+export type ProductDetail = Product & {
+  description: BlocksContent | string | null;
+  ingredients: string | null;
+  leadTimeDays: number | null;
+  category: Pick<Category, "id" | "name" | "slug"> | null;
+  allergens: Allergen[];
+  variantGroups: VariantGroup[];
 };
 
 export type StepsSection = {
@@ -185,16 +226,6 @@ export function getProducts(locale: string, categorySlug?: string) {
   return strapiFetch<Product[]>("products", query, locale);
 }
 
-export type Allergen = { id: number; name: string; code: number };
-
-export type ProductDetail = Product & {
-  description: BlocksContent | string | null;
-  ingredients: string | null;
-  leadTimeDays: number | null;
-  category: Pick<Category, "id" | "name" | "slug"> | null;
-  allergens: Allergen[];
-};
-
 export async function getProduct(locale: string, slug: string) {
   const query = qs.stringify(
     {
@@ -203,7 +234,7 @@ export async function getProduct(locale: string, slug: string) {
         images: true,
         category: { fields: ["name", "slug"] },
         allergens: { fields: ["name", "code"] },
-      },
+        variantGroups: { populate: { options: { populate: ["image"] } } }},
     },
     { encodeValuesOnly: true },
   );
@@ -217,7 +248,10 @@ export function getProductsByIds(locale: string, documentIds: string[]) {
     {
       filters: { documentId: { $in: documentIds } },
       fields: ["name", "slug", "price", "weight", "available", "leadTimeDays"],
-      populate: { images: true },
+      populate: {
+        images: true,
+        variantGroups: { populate: { options: { populate: ["image"] } } },
+      },
       pagination: { pageSize: 100 },
     },
     { encodeValuesOnly: true },
@@ -226,25 +260,23 @@ export function getProductsByIds(locale: string, documentIds: string[]) {
   return strapiFetch<Product[]>("products", query, locale);
 }
 
-export type ShopSettings = {
-  pickupAddress: string | null;
-  minLeadTimeDays: number | null;
-  bookingWindowDays: number | null;
-  maxOrdersPerDay: number | null;
-  pickupMonday: boolean;
-  pickupTuesday: boolean;
-  pickupWednesday: boolean;
-  pickupThursday: boolean;
-  pickupFriday: boolean;
-  pickupSaturday: boolean;
-  pickupSunday: boolean;
-  pickupSlots: { id: number; label: string }[];
-  closedDates: { id: number; date: string }[];
-};
-
 export function getShopSettings() {
   return strapiFetch<ShopSettings>(
     "shop-setting",
     "populate[pickupSlots]=true&populate[closedDates]=true",
   );
+}
+
+export async function getLocalizedSlugs(collection: string, documentId: string) {
+  const entries = await Promise.all(
+    routing.locales.map(async (locale) => {
+      const entry = await strapiFetch<{ slug: string }>(
+        `${collection}/${documentId}`,
+        "fields[0]=slug",
+        locale,
+      );
+      return [locale, entry?.slug ?? null] as const;
+    }),
+  );
+  return Object.fromEntries(entries) as Record<string, string | null>;
 }

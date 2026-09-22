@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getCategories, getProducts } from "@/lib/strapi";
+import { getCategories, getProducts, getLocalizedSlugs } from "@/lib/strapi";
+import { buildAlternates } from "@/lib/alternates";
+import SetAlternates from "@/components/SetAlternates";
 import ProductCard from "@/components/ProductCard";
 
 type Props = {
@@ -32,6 +34,12 @@ export default async function ProductsPage({ params, searchParams }: Props) {
   const active = categories?.find((c) => c.slug === category);
   if (category && !active) notFound();
 
+  const alternates = active
+    ? buildAlternates(await getLocalizedSlugs("categories", active.documentId), (slug) => ({
+        pathname: "/products",
+        query: { category: slug },
+      })) : null;
+
   const pill = (isActive: boolean) =>
     `flex h-11 shrink-0 items-center rounded-full px-5 font-semibold transition-colors ${
       isActive ? "bg-cocoa text-milk" : "bg-milk text-cocoa hover:bg-ribbon"
@@ -39,6 +47,7 @@ export default async function ProductsPage({ params, searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-360 px-6 pb-24 pt-8 md:px-24 md:pt-12">
+      {alternates && <SetAlternates alternates={alternates} fallback={{ pathname: "/products" }} />}
       <div className="mb-8 flex flex-col gap-2 md:mb-10">
         <h1 className="font-display text-5xl leading-none tracking-tight md:text-7xl">
           {active?.name ?? t("title")}
