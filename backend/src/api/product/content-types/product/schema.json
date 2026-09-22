@@ -119,6 +119,12 @@
       },
       "component": "shop.variant-group",
       "repeatable": true
+    },
+    "productLine": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-line.product-line",
+      "inversedBy": "products"
     }
   }
 }
