@@ -1,12 +1,12 @@
-import Image from "next/image";
-import { BlocksRenderer, type BlocksContent } from "@strapi/blocks-react-renderer";
+import type { BlocksContent } from "@strapi/blocks-react-renderer";
 import ReactMarkdown from "react-markdown";
 import { strapiMedia } from "@/lib/media";
+import StrapiBlocks from "./StrapiBlocks";
 
 export default function RichText({ content }: { content: BlocksContent | string | null }) {
   if (!content) return null;
 
-  // Markdown field → string
+  // Markdown field → string (rendered on the server)
   if (typeof content === "string") {
     return (
       <ReactMarkdown
@@ -23,28 +23,8 @@ export default function RichText({ content }: { content: BlocksContent | string 
     );
   }
 
-  // Blocks field → array
   if (Array.isArray(content)) {
-    return (
-      <BlocksRenderer
-        content={content}
-        blocks={{
-          image: ({ image }) => {
-            const url = strapiMedia(image.url);
-            if (!url) return null;
-            return (
-              <Image
-                src={url}
-                alt={image.alternativeText ?? ""}
-                width={image.width}
-                height={image.height}
-                sizes="(min-width: 768px) 720px, 100vw"
-              />
-            );
-          },
-        }}
-      />
-    );
+    return <StrapiBlocks content={content} />;
   }
 
   return null;
