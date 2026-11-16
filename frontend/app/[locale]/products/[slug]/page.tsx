@@ -7,6 +7,7 @@ import { buildAlternates, toLanguages } from "@/lib/alternates";
 import SetAlternates from "@/components/SetAlternates";
 import ProductGallery from "@/components/ProductGallery";
 import AddToCart from "@/components/AddToCart";
+import FlavorSwitcher from "@/components/FlavorSwitcher";
 
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -75,6 +76,7 @@ export default async function ProductPage({ params }: Props) {
             <h1 className="font-display text-5xl leading-none tracking-tight md:text-7xl">
               {product.name}
             </h1>
+
             <p className="flex items-baseline gap-3">
               <span className="font-display text-3xl md:text-4xl">
                 {format.number(product.price, {
@@ -85,6 +87,8 @@ export default async function ProductPage({ params }: Props) {
               </span>
               {product.weight && <span className="text-cocoa-soft">{product.weight}</span>}
             </p>
+
+            <FlavorSwitcher line={product.productLine} currentId={product.documentId} />
           </div>
 
           {product.description && (

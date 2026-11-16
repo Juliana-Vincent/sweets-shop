@@ -19,6 +19,7 @@
     "@strapi/plugin-cloud": "5.54.0",
     "@strapi/plugin-users-permissions": "5.54.0",
     "@strapi/provider-email-nodemailer": "^5.54.0",
+    "@strapi/provider-upload-aws-s3": "^5.57.0",
     "@strapi/strapi": "5.54.0",
     "pg": "8.20.0",
     "react": "^18.0.0",

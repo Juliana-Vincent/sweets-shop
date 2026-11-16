@@ -150,6 +150,7 @@ export type ProductDetail = Product & {
   category: Pick<Category, "id" | "name" | "slug"> | null;
   allergens: Allergen[];
   variantGroups: VariantGroup[];
+  productLine: ProductLine | null;
 };
 
 export type StepsSection = {
@@ -233,7 +234,17 @@ export async function getProduct(locale: string, slug: string) {
         images: true,
         category: { fields: ["name", "slug"] },
         allergens: { fields: ["name", "code"] },
-        variantGroups: { populate: { options: { populate: ["image"] } } }},
+        variantGroups: { populate: { options: { populate: ["image"] } } },
+        productLine: {
+          fields: ["name", "label"],
+          populate: {
+            products: {
+              fields: ["name", "slug", "available"],
+              populate: ["images"],
+            },
+          },
+        },
+      },
     },
     { encodeValuesOnly: true },
   );
@@ -347,3 +358,11 @@ export function getAboutPage(locale: string) {
 
   return strapiFetch<AboutPage>("about-page", query, locale);
 }
+
+export type ProductLine = {
+  id: number;
+  documentId: string;
+  name: string;
+  label: string | null;
+  products: Pick<Product, "id" | "documentId" | "name" | "slug" | "available" | "images">[];
+};

@@ -113,6 +113,7 @@
     "leadTime": "Pečeme na objednávku. Objednejte alespoň {days, plural, one {# den} few {# dny} other {# dní}} předem.",
     "allergens": "Alergeny",
     "noAllergens": "Neobsahuje žádné z hlavních alergenů.",
+    "otherFlavors": "Další příchutě",
     "ingredients": "Složení"
   },
   "NotFound": {

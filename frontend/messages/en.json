@@ -113,6 +113,7 @@
     "leadTime": "Made to order. Please order at least {days, plural, one {# day} other {# days}} ahead.",
     "allergens": "Allergens",
     "noAllergens": "Contains none of the major allergens.",
+    "otherFlavors": "Other flavors",
     "ingredients": "Ingredients"
   },
   "NotFound": {

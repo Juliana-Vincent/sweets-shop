@@ -1,38 +1,27 @@
 import type { Core } from '@strapi/strapi';
 
-const allowedMediaTypes = [
-  'image/*',
-  'video/*',
-  'audio/*',
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.*',
-  'text/plain',
-  'text/csv',
-];
-
-const deniedTypes = [
-  'image/svg+xml',
-  'application/vnd.microsoft.portable-executable',
-  'application/x-msdownload',
-  'application/x-msdos-program',
-  'application/x-executable',
-  'application/x-dosexec',
-  'application/x-sh',
-  'text/x-shellscript',
-  'application/x-mach-binary',
-];
-
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
-  'users-permissions': {
+  upload: {
     config: {
-      jwtManagement: 'refresh',
-      sessions: {
-        httpOnly: true,
+      provider: "aws-s3",
+      providerOptions: {
+        // Public URL prefix that Strapi stores with each file
+        baseUrl: env("SUPABASE_PUBLIC_URL"),
+        s3Options: {
+          endpoint: env("SUPABASE_S3_ENDPOINT"),
+          region: env("SUPABASE_S3_REGION"),
+          forcePathStyle: true, // required by Supabase
+          credentials: {
+            accessKeyId: env("SUPABASE_S3_ACCESS_KEY_ID"),
+            secretAccessKey: env("SUPABASE_S3_SECRET"),
+          },
+          params: {
+            Bucket: env("SUPABASE_BUCKET"),
+            // No ACL here: Supabase doesn't support it, the bucket itself is public
+          },
+        },
       },
-      register: {
-        allowedFields: ["fullName", "phone", "marketingConsent"],
-      },
+      actionOptions: { upload: {}, uploadStream: {}, delete: {} },
     },
   },
   email: {
@@ -53,11 +42,10 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
       },
     },
   },
-  upload: {
+  "users-permissions": {
     config: {
-      security: {
-        allowedTypes: allowedMediaTypes,
-        deniedTypes,
+      register: {
+        allowedFields: ["fullName", "phone", "marketingConsent"],
       },
     },
   },
