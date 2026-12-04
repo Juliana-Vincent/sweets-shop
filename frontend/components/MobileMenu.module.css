@@ -1,0 +1,70 @@
+/*
+ * The whole (transparent, full-screen) dialog slides, not the panel inside it.
+ * If only the panel moved, it would stick out of the dialog while opening, and
+ * Safari would scroll sideways to reach the focused ✕ button — that was the jump.
+ */
+.menu {
+  --duration: 0.4s;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --from: min(24rem, 100%); /* panel width (max-w-sm); negative to slide from the left */
+
+  overflow: clip;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+@starting-style {
+  .menu[open] {
+    transform: translateX(var(--from));
+  }
+}
+
+.menu[data-closing] {
+  transform: translateX(var(--from));
+  transition-timing-function: var(--ease-in);
+}
+
+/* Veil over the page */
+.menu::backdrop {
+  background-color: color-mix(in srgb, var(--color-milk) 70%, transparent);
+  transition: background-color var(--duration) ease;
+}
+
+@starting-style {
+  .menu[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+.menu[data-closing]::backdrop {
+  background-color: transparent;
+}
+
+/* Items, one after another (--i is set in the JSX) */
+.item {
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+  transition-delay: calc(0.15s + var(--i, 0) * 0.06s);
+}
+
+@starting-style {
+  .menu[open] .item {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.menu[data-closing] .item {
+  opacity: 0;
+  transition-duration: 0.2s;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu::backdrop,
+  .item {
+    transition: none;
+  }
+}

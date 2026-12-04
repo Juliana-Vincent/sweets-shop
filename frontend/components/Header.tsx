@@ -7,6 +7,7 @@ import SmartLink from "./SmartLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 import CartButton from "./CartButton";
 import { getUser } from "@/lib/auth";
+import MobileMenu from "./MobileMenu";
 
 export default async function Header({ global }: { global: Global | null }) {
   const t = await getTranslations("Header");
@@ -46,18 +47,23 @@ export default async function Header({ global }: { global: Global | null }) {
           
 
           <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <Link
-              href={user ? "/account" : "/login"}
-              aria-label={user ? t("account") : t("signIn")}
-              className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-line hover:bg-ribbon"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-              </svg>
-            </Link>
+            {/* Desktop only — on smaller screens these live in the menu */}
+            <div className="hidden items-center gap-3 lg:flex">
+              <LanguageSwitcher />
+              <Link
+                href={user ? "/account" : "/login"}
+                aria-label={user ? t("account") : t("signIn")}
+                className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-line hover:bg-ribbon"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+                </svg>
+              </Link>
+            </div>
+
             <CartButton />
+            <MobileMenu links={global?.navLinks ?? []} isLoggedIn={Boolean(user)} />
           </div>
         </div>
       </StickyHeader>

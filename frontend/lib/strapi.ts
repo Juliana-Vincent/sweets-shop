@@ -93,6 +93,7 @@ export function getGlobal(locale: string) {
 export type HeroSection = {
   __component: "sections.hero";
   id: number;
+  eyebrow: string | null;
   title: string;
   text: string | null;
   image: StrapiImage | null;

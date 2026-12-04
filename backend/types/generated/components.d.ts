@@ -59,6 +59,7 @@ export interface SectionsHero extends Struct.ComponentSchema {
     displayName: 'Hero';
   };
   attributes: {
+    eyebrow: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     primaryButton: Schema.Attribute.Component<'shared.link', false>;
     secondaryButton: Schema.Attribute.Component<'shared.link', false>;

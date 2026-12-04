@@ -2,6 +2,8 @@
   "Header": {
     "home": "Úvodní stránka",
     "mainMenu": "Hlavní menu",
+    "openMenu": "Otevřít menu",
+    "closeMenu": "Zavřít menu",
     "cart": "Košík",
     "cartWithCount": "Košík, {count, plural, one {# kus} few {# kusy} other {# kusů}}",
     "account": "Můj účet",

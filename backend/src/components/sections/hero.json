@@ -28,6 +28,9 @@
       "type": "component",
       "component": "shared.link",
       "repeatable": false
+    },
+    "eyebrow": {
+      "type": "string"
     }
   },
   "config": {}

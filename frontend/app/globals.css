@@ -61,3 +61,7 @@ input::-ms-clear {
 .prose-sweet :where(img) {
   border-radius: 1.5rem;
 }
+
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}

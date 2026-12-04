@@ -8,6 +8,7 @@ import SetAlternates from "@/components/SetAlternates";
 import ProductGallery from "@/components/ProductGallery";
 import AddToCart from "@/components/AddToCart";
 import FlavorSwitcher from "@/components/FlavorSwitcher";
+import { categoryPath } from "@/lib/routes";
 
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -56,7 +57,7 @@ export default async function ProductPage({ params }: Props) {
         <span aria-hidden="true">/</span>
         {product.category ? (
           <Link
-            href={{ pathname: "/products", query: { category: product.category.slug } }}
+            href={categoryPath(product.category.slug)}
             className="hover:text-rose"
           >
             {product.category.name}

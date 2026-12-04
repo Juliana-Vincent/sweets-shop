@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { strapiMedia, type CategoryGridSection } from "@/lib/strapi";
+import { categoryPath } from "@/lib/routes";
 
 export default function CategoryGrid({ data }: { data: CategoryGridSection }) {
   return (
@@ -19,7 +20,7 @@ export default function CategoryGrid({ data }: { data: CategoryGridSection }) {
             return (
               <Link
                 key={category.id}
-                href={{ pathname: "/products", query: { category: category.slug } }}
+                href={categoryPath(category.slug)}
                 className="flex flex-col gap-3 md:gap-4"
               >
                 <div className="relative aspect-3/4 overflow-hidden rounded-b-3xl rounded-t-full bg-ribbon">
