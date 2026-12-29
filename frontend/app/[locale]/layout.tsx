@@ -1,5 +1,6 @@
 import { Fraunces, Figtree, Lora, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
+import type { Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
@@ -31,6 +32,11 @@ const nunito = Nunito({
   variable: "--font-nunito",
   preload: false,
 });
+
+// Colours the browser's own bar (e.g. Chrome on Android) in the site's background colour
+export const viewport: Viewport = {
+  themeColor: "#F9EAE3",
+};
 
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),

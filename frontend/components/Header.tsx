@@ -25,18 +25,15 @@ export default async function Header({ global }: { global: Global | null }) {
       <StickyHeader>
         <div className="mx-auto flex h-17 max-w-360 items-center justify-between gap-6 px-4 md:h-23 md:px-16">
           <Link href="/" aria-label={t("home")}>
-            {logoUrl && global?.logo ? (
-              <Image
-                src={logoUrl}
-                alt={global.logo.alternativeText ?? "Sweet Moment"}
-                width={global.logo.width}
-                height={global.logo.height}
-                className="h-10 w-auto md:h-14"
-                priority
-              />
-            ) : (
-              <span className="font-display text-2xl">Sweet Moment</span>
-            )}
+            {/* Logo from Strapi (Global → logo) if set, otherwise the wordmark bundled with the site */}
+            <Image
+              src={logoUrl && global?.logo ? logoUrl : "/sweet-moment-wordmark.png"}
+              alt={global?.logo?.alternativeText || "Sweet Moment"}
+              width={logoUrl && global?.logo ? global.logo.width : 808}
+              height={logoUrl && global?.logo ? global.logo.height : 369}
+              className="h-11 w-auto md:h-14"
+              priority
+            />
           </Link>
 
           <nav aria-label={t("mainMenu")} className="hidden gap-9 font-medium lg:flex">
