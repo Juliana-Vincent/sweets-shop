@@ -7,6 +7,7 @@ import { useCart, useCartHydrated } from "@/lib/cart-store";
 import { getPickupDates, type PickupRules } from "@/lib/pickup";
 import { loadCartLines, type ResolvedCartLine } from "@/app/[locale]/cart/actions";
 import { placeOrder } from "@/app/[locale]/checkout/actions";
+import { clearCheckoutDraft, readCheckoutDraft, saveCheckoutDraft } from "@/lib/checkout-draft";
 
 type Props = {
   rules: PickupRules;
@@ -21,6 +22,52 @@ const inputClass =
 
 const selectArrow = `appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234A2A22' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")] bg-[position:right_16px_center] bg-no-repeat pr-12`;
 
+// Fields that can show an error, in the order they appear on the page
+const FIELDS = ["name", "email", "phone", "pickupDate", "pickupSlot", "paymentMethod", "note", "terms"] as const;
+type Field = (typeof FIELDS)[number];
+// Field → key of its message under Checkout.errors
+type FieldErrors = Partial<Record<Field, string>>;
+
+const isField = (name: string): name is Field => (FIELDS as readonly string[]).includes(name);
+
+// Same rules as the server (checkout/actions.ts); the server still checks again
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^\+?[0-9 ()-]{9,20}$/;
+
+function validate(fd: FormData): FieldErrors {
+  const value = (name: string) => String(fd.get(name) ?? "").trim();
+  const errors: FieldErrors = {};
+
+  if (value("name").length < 2) errors.name = "name";
+
+  const email = value("email");
+  if (!email) errors.email = "emailRequired";
+  else if (!EMAIL_RE.test(email)) errors.email = "email";
+
+  const phone = value("phone");
+  if (!phone) errors.phone = "phoneRequired";
+  else if (!PHONE_RE.test(phone)) errors.phone = "phone";
+
+  if (!value("pickupDate")) errors.pickupDate = "pickupDate";
+  if (!value("pickupSlot")) errors.pickupSlot = "pickupSlot";
+  if (value("note").length > 1000) errors.note = "note";
+  if (fd.get("terms") !== "on") errors.terms = "terms";
+
+  return errors;
+}
+
+// Move the cursor to the first wrong field and scroll it into view
+function focusFirstError(form: HTMLFormElement, errors: FieldErrors) {
+  const first = FIELDS.find((f) => errors[f]);
+  if (!first) return;
+  // Wait one frame, so the error text is on the page before a screen reader reads the field
+  requestAnimationFrame(() => {
+    const el = form.querySelector<HTMLElement>(`[name="${first}"]`);
+    el?.focus({ preventScroll: true });
+    (el?.closest("fieldset") ?? el)?.scrollIntoView({ block: "center" });
+  });
+}
+
 export default function CheckoutForm({ rules, slots, pickupAddress, paymentCancelled, defaults }: Props) {
   const t = useTranslations("Checkout");
   const format = useFormatter();
@@ -32,10 +79,12 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
   const clear = useCart((s) => s.clear);
 
   const [lines, setLines] = useState<ResolvedCartLine[] | null>(null);
-  const [fieldErrors, setFieldErrors] = useState<string[]>([]);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [placed, setPlaced] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<"card" | "on_pickup">("card");
+  // What the customer typed before (e.g. before switching language). Read once, on the first render.
+  const [draft] = useState(readCheckoutDraft);
+  const [paymentMethod, setPaymentMethod] = useState<"card" | "on_pickup">(draft.paymentMethod ?? "card");
   const [pending, startTransition] = useTransition();
 
   // Reload only when lines are added or removed, not when quantities change
@@ -74,22 +123,46 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
       timeZone: "Europe/Prague",
     });
 
-  const isInvalid = (name: string) => fieldErrors.includes(name);
-  const aria = (name: string) => ({
+  const isInvalid = (name: Field) => Boolean(fieldErrors[name]);
+  const aria = (name: Field) => ({
     "aria-invalid": isInvalid(name) || undefined,
     "aria-describedby": isInvalid(name) ? `${name}-error` : undefined,
   });
-  const errorText = (name: string) =>
+  const errorText = (name: Field) =>
     isInvalid(name) ? (
       <p id={`${name}-error`} className="text-sm font-medium text-rose">
-        {t(`errors.${name}`)}
+        {t(`errors.${fieldErrors[name]}`)}
       </p>
     ) : null;
 
+  // Runs on every change in the form
+  function onFormChange(event: React.FormEvent<HTMLFormElement>) {
+    saveCheckoutDraft(event.currentTarget);
+
+    // Hide a field's error as soon as the customer starts fixing it
+    const name = (event.target as HTMLInputElement).name;
+    if (!isField(name) || !fieldErrors[name]) return;
+    setFieldErrors((prev) => {
+      const next = { ...prev };
+      delete next[name];
+      return next;
+    });
+  }
+
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fd = new FormData(event.currentTarget);
-    setFieldErrors([]);
+    const form = event.currentTarget;
+    const fd = new FormData(form);
+
+    const errors = validate(fd);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setFormError("invalid");
+      focusFirstError(form, errors);
+      return;
+    }
+
+    setFieldErrors({});
     setFormError(null);
 
     startTransition(async () => {
@@ -118,12 +191,19 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
         }
 
         clear();
+        clearCheckoutDraft(); // for card payments this happens on the success page instead
         router.replace({ pathname: "/checkout/success", query: { order: result.orderNumber } });
         return;
       }
 
-      setFieldErrors(result.fields ?? []);
-      setFormError(result.error);
+      // The server found a problem the browser couldn't know about (e.g. the day got fully booked)
+      const serverErrors: FieldErrors = Object.fromEntries(
+        (result.fields ?? []).filter(isField).map((f) => [f, f]),
+      );
+      setFieldErrors(serverErrors);
+      // "invalid" without a field we can highlight would leave the customer with no hint
+      setFormError(result.error === "invalid" && Object.keys(serverErrors).length === 0 ? "generic" : result.error);
+      focusFirstError(form, serverErrors);
     });
   }
 
@@ -167,29 +247,39 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
     );
   }
 
+  const errorCount = Object.keys(fieldErrors).length;
+  const formMessage =
+    formError === "invalid"
+      ? errorCount > 0
+        ? t("errors.invalidCount", { count: errorCount })
+        : null // everything fixed, nothing to say
+      : formError
+        ? t(`errors.${formError}`)
+        : null;
+
   const total = view.reduce((sum, { item, product }) => sum + (product?.price ?? 0) * item.quantity, 0);
 
   return (
-    <form onSubmit={onSubmit} className="relative grid items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-14">
+    <form onSubmit={onSubmit} onChange={onFormChange} noValidate className="relative grid items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-14">
       <div className="flex flex-col gap-10">
         <fieldset className="flex flex-col gap-4">
           <legend className="mb-4 font-display text-3xl">{t("contact")}</legend>
 
           <div className="flex flex-col gap-1.5">
             <label htmlFor="name" className="font-medium">{t("name")}</label>
-            <input id="name" name="name" autoComplete="name" required maxLength={100} defaultValue={defaults.name} className={inputClass} {...aria("name")} />
+            <input id="name" name="name" autoComplete="name" required maxLength={100} defaultValue={draft.name ?? defaults.name} className={inputClass} {...aria("name")} />
             {errorText("name")}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="email" className="font-medium">{t("email")}</label>
-              <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={defaults.email} className={inputClass} {...aria("email")} />
+              <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={draft.email ?? defaults.email} className={inputClass} {...aria("email")} />
               {errorText("email")}
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="phone" className="font-medium">{t("phone")}</label>
-              <input id="phone" name="phone" type="tel" autoComplete="tel" required maxLength={20} defaultValue={defaults.phone} className={inputClass} {...aria("phone")} />
+              <input id="phone" name="phone" type="tel" autoComplete="tel" required maxLength={20} defaultValue={draft.phone ?? defaults.phone} className={inputClass} {...aria("phone")} />
               {errorText("phone")}
             </div>
           </div>
@@ -213,7 +303,8 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
                 id="pickupDate"
                 name="pickupDate"
                 required
-                defaultValue=""
+                // a saved day only if it can still be picked
+                defaultValue={draft.pickupDate && dates.includes(draft.pickupDate) ? draft.pickupDate : ""}
                 className={`${inputClass} ${selectArrow}`}
                 {...aria("pickupDate")}
               >
@@ -234,7 +325,15 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
                   key={slot}
                   className="flex h-11 cursor-pointer items-center rounded-full border-[1.5px] border-line bg-milk px-5 font-semibold has-checked:border-cocoa has-checked:bg-cocoa has-checked:text-milk has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-rose"
                 >
-                  <input type="radio" name="pickupSlot" value={slot} required className="sr-only" />
+                  <input
+                    type="radio"
+                    name="pickupSlot"
+                    value={slot}
+                    required
+                    defaultChecked={draft.pickupSlot === slot}
+                    className="sr-only"
+                    {...aria("pickupSlot")}
+                  />
                   {slot}
                 </label>
               ))}
@@ -281,6 +380,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
             name="note"
             rows={4}
             maxLength={1000}
+            defaultValue={draft.note ?? ""}
             className="w-full rounded-2xl border-[1.5px] border-line bg-milk p-4 outline-none focus:border-rose"
             {...aria("note")}
           />
@@ -348,9 +448,9 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
           </p>
         )}
 
-        {formError && (
+        {formMessage && (
           <p role="alert" className="rounded-2xl bg-ribbon px-4 py-3 text-sm font-medium">
-            {t(`errors.${formError}`)}
+            {formMessage}
           </p>
         )}
 

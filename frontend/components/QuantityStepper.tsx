@@ -10,20 +10,25 @@ type Props = {
 
 export default function QuantityStepper({ value, onChange, size = "lg" }: Props) {
   const t = useTranslations("Cart");
-  const height = size === "lg" ? "h-15" : "h-11";
+  const height = size === "lg" ? "h-15" : "h-12";
+
+  // The buttons fill the pill's height (h-full + aspect-square), and p-1 leaves the same
+  // small gap on every side, so the circles sit evenly at the edges
+  const button =
+    "flex aspect-square h-full items-center justify-center rounded-full bg-ribbon/50 text-xl transition-colors hover:bg-ribbon disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-ribbon/50";
 
   return (
-    <div className={`flex ${height} items-center rounded-full border-[1.5px] border-line bg-milk px-1`}>
+    <div className={`flex ${height} items-center gap-1 rounded-full border-[1.5px] border-line bg-milk p-1`}>
       <button
         type="button"
         aria-label={t("decrease")}
         disabled={value <= 1}
         onClick={() => onChange(value - 1)}
-        className="flex size-10 items-center justify-center rounded-full text-xl hover:bg-ribbon disabled:opacity-40 disabled:hover:bg-transparent"
+        className={button}
       >
         −
       </button>
-      <span aria-live="polite" className="min-w-8 text-center font-semibold">
+      <span aria-live="polite" className="min-w-9 text-center font-semibold tabular-nums">
         {value}
       </span>
       <button
@@ -31,7 +36,7 @@ export default function QuantityStepper({ value, onChange, size = "lg" }: Props)
         aria-label={t("increase")}
         disabled={value >= MAX_QTY}
         onClick={() => onChange(value + 1)}
-        className="flex size-10 items-center justify-center rounded-full text-xl hover:bg-ribbon disabled:opacity-40 disabled:hover:bg-transparent"
+        className={button}
       >
         +
       </button>

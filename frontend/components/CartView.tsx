@@ -3,7 +3,8 @@ import Image from "next/image";
 import { useEffect, useState, useTransition } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { useCart, useCartHydrated } from "@/lib/cart-store";
+import { useCart, useCartHydrated, type CartItem } from "@/lib/cart-store";
+import type { CartProduct } from "@/lib/cart-types";
 import { loadCartLines, type ResolvedCartLine } from "@/app/[locale]/cart/actions";
 import QuantityStepper from "./QuantityStepper";
 
@@ -56,7 +57,13 @@ export default function CartView() {
       </div>
     );
   }
-  const displayLines = lines.map(({ line, product }) => ({ item: line, product }));
+  // Product info comes from the server (loaded once), but the quantity must come from the
+  // live cart, so + / − show up immediately without asking the server again
+  const liveItems = new Map(items.map((i) => [i.lineId, i]));
+  const displayLines = lines.flatMap(({ line, product }) => {
+    const item = liveItems.get(line.lineId);
+    return item ? [{ item, product }] : []; // skip lines removed meanwhile
+  }) satisfies { item: CartItem; product: CartProduct | null }[];
 
   const subtotal = displayLines.reduce(
     (sum, { item, product }) => (product?.available ? sum + product.price * item.quantity : sum),

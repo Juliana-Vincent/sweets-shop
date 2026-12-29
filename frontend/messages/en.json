@@ -163,9 +163,9 @@
     "fixCart": "Some items in your cart are unavailable.",
     "backToCart": "Back to cart",
     "errors": {
-      "name": "Please enter your name.",
-      "email": "Please enter a valid email.",
-      "phone": "Please enter a valid phone number.",
+      "name": "Please enter your full name (at least 2 characters).",
+      "email": "This email doesn't look right. Please check it, e.g. jana@example.com.",
+      "phone": "This phone number doesn't look right. Use digits, e.g. +420 777 123 456.",
       "pickupDate": "Please choose a pickup day.",
       "pickupSlot": "Please choose a pickup time.",
       "note": "The note is too long.",
@@ -175,7 +175,10 @@
       "date": "That day is no longer available. Please choose another.",
       "full": "We're fully booked for that day. Please choose another.",
       "generic": "Your order couldn't be sent. Please try again.",
-      "paymentMethod": "Please choose a payment method."
+      "paymentMethod": "Please choose a payment method.",
+      "emailRequired": "Please enter your email, so we can send you the confirmation.",
+      "phoneRequired": "Please enter your phone number, in case we need to reach you about the order.",
+      "invalidCount": "{count, plural, one {Please fix the highlighted field.} other {Please fix the # highlighted fields.}}"
     },
     "success": {
       "title": "Thank you for your order!",
