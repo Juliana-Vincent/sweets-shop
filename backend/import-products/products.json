@@ -1,0 +1,938 @@
+{
+  "categories": [
+    {
+      "key": "mousse-cakes",
+      "locales": {
+        "en": {
+          "name": "Mousse cakes",
+          "slug": "mousse-cakes"
+        },
+        "cs": {
+          "name": "Pěnové dortíky",
+          "slug": "penove-dortiky"
+        },
+        "uk": {
+          "name": "Мусові тістечка",
+          "slug": "musovi-tistechka"
+        }
+      }
+    },
+    {
+      "key": "cake-pops",
+      "locales": {
+        "en": {
+          "name": "Cake pops",
+          "slug": "cake-pops"
+        },
+        "cs": {
+          "name": "Cake pops",
+          "slug": "cake-pops"
+        },
+        "uk": {
+          "name": "Кейк-попси",
+          "slug": "keik-popsy"
+        }
+      }
+    },
+    {
+      "key": "panna-cotta",
+      "locales": {
+        "en": {
+          "name": "Panna cotta",
+          "slug": "panna-cotta"
+        },
+        "cs": {
+          "name": "Panna cotta",
+          "slug": "panna-cotta"
+        },
+        "uk": {
+          "name": "Панакота",
+          "slug": "panakota"
+        }
+      }
+    },
+    {
+      "key": "cakesicles",
+      "locales": {
+        "en": {
+          "name": "Cakesicles",
+          "slug": "cakesicles"
+        },
+        "cs": {
+          "name": "Dortové nanuky",
+          "slug": "dortove-nanuky"
+        },
+        "uk": {
+          "name": "Кейксікли",
+          "slug": "keiksikly"
+        }
+      }
+    }
+  ],
+  "allergens": [
+    {
+      "code": 1,
+      "locales": {
+        "en": "Gluten",
+        "cs": "Lepek",
+        "uk": "Глютен"
+      }
+    },
+    {
+      "code": 3,
+      "locales": {
+        "en": "Eggs",
+        "cs": "Vejce",
+        "uk": "Яйця"
+      }
+    },
+    {
+      "code": 5,
+      "locales": {
+        "en": "Peanuts",
+        "cs": "Arašídy",
+        "uk": "Арахіс"
+      }
+    },
+    {
+      "code": 6,
+      "locales": {
+        "en": "Soya",
+        "cs": "Sója",
+        "uk": "Соя"
+      }
+    },
+    {
+      "code": 7,
+      "locales": {
+        "en": "Milk",
+        "cs": "Mléko",
+        "uk": "Молоко"
+      }
+    },
+    {
+      "code": 8,
+      "locales": {
+        "en": "Nuts",
+        "cs": "Skořápkové plody",
+        "uk": "Горіхи"
+      }
+    }
+  ],
+  "products": [
+    {
+      "image": "mousse-forest-berries.jpg",
+      "category": "mousse-cakes",
+      "price": 129,
+      "allergens": [
+        1,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Forest Berries Mousse Cake",
+          "slug": "forest-berries-mousse-cake",
+          "description": "Airy berry mousse with white chocolate on a crunchy chocolate biscuit base, topped with fresh berries.",
+          "ingredients": "Berry purée, cream (33% fat), chocolate biscuits, white chocolate, butter, sugar, gelatine, water, fresh berries",
+          "weight": "≈ 120 g"
+        },
+        "cs": {
+          "name": "Pěnový dortík Lesní ovoce",
+          "slug": "penovy-dortik-lesni-ovoce",
+          "description": "Nadýchaná pěna z lesního ovoce s bílou čokoládou na křupavém čokoládovém základu, ozdobená čerstvým ovocem.",
+          "ingredients": "Ovocné pyré z lesních plodů, smetana (33 % tuku), čokoládové sušenky, bílá čokoláda, máslo, cukr, želatina, voda, čerstvé lesní ovoce",
+          "weight": "≈ 120 g"
+        },
+        "uk": {
+          "name": "Мусове тістечко «Лісові ягоди»",
+          "slug": "musove-tistechko-lisovi-yahody",
+          "description": "Повітряний ягідний мус із білим шоколадом на хрусткій шоколадній основі, прикрашений свіжими ягодами.",
+          "ingredients": "Ягідне пюре, вершки 33%, шоколадне печиво, білий шоколад, вершкове масло, цукор, желатин, вода, свіжі ягоди",
+          "weight": "≈ 120 г"
+        }
+      }
+    },
+    {
+      "image": "mousse-lemon-lime.jpg",
+      "category": "mousse-cakes",
+      "price": 129,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Lemon & Lime Mousse Cake",
+          "slug": "lemon-lime-mousse-cake",
+          "description": "Fresh citrus mousse with white chocolate and a hidden lemon curd centre, on a chocolate biscuit base.",
+          "ingredients": "Cream (33% fat), white chocolate, chocolate biscuits, butter, lemon juice, lime juice, sugar, lemon and lime zest, gelatine, water, lemon curd (lemon juice, eggs, butter, sugar), lime",
+          "weight": "≈ 120 g"
+        },
+        "cs": {
+          "name": "Pěnový dortík Citron a limetka",
+          "slug": "penovy-dortik-citron-a-limetka",
+          "description": "Svěží citrusová pěna s bílou čokoládou a skrytým citronovým krémem uvnitř, na čokoládovém sušenkovém základu.",
+          "ingredients": "Smetana (33 % tuku), bílá čokoláda, čokoládové sušenky, máslo, citronová šťáva, limetková šťáva, cukr, citronová a limetková kůra, želatina, voda, citronový krém (citronová šťáva, vejce, máslo, cukr), limetka",
+          "weight": "≈ 120 g"
+        },
+        "uk": {
+          "name": "Мусове тістечко «Лимон і лайм»",
+          "slug": "musove-tistechko-lymon-i-laim",
+          "description": "Свіжий цитрусовий мус із білим шоколадом і лимонним курдом усередині на основі з шоколадного печива.",
+          "ingredients": "Вершки 33%, білий шоколад, шоколадне печиво, вершкове масло, лимонний сік, лаймовий сік, цукор, цедра лимона й лайма, желатин, вода, лимонний курд (лимонний сік, яйця, вершкове масло, цукор), лайм",
+          "weight": "≈ 120 г"
+        }
+      }
+    },
+    {
+      "image": "mousse-chocolate-caramel.jpg",
+      "category": "mousse-cakes",
+      "price": 129,
+      "allergens": [
+        1,
+        5,
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Chocolate & Caramel Mousse Cake",
+          "slug": "chocolate-caramel-mousse-cake",
+          "description": "Silky milk chocolate mousse filled with homemade salted caramel, finished with nuts and a piece of chocolate.",
+          "ingredients": "Cream (33% fat), milk chocolate, chocolate biscuits, butter, gelatine, water, salted caramel (sugar, cream, butter, salt), peanuts",
+          "weight": "≈ 120 g"
+        },
+        "cs": {
+          "name": "Pěnový dortík Čokoláda a karamel",
+          "slug": "penovy-dortik-cokolada-a-karamel",
+          "description": "Hebká pěna z mléčné čokolády plněná domácím slaným karamelem, ozdobená oříšky a kouskem čokolády.",
+          "ingredients": "Smetana (33 % tuku), mléčná čokoláda, čokoládové sušenky, máslo, želatina, voda, slaný karamel (cukr, smetana, máslo, sůl), arašídy",
+          "weight": "≈ 120 g"
+        },
+        "uk": {
+          "name": "Мусове тістечко «Шоколад і карамель»",
+          "slug": "musove-tistechko-shokolad-i-karamel",
+          "description": "Ніжний мус із молочного шоколаду з домашньою солоною карамеллю, прикрашений горішками та шматочком шоколаду.",
+          "ingredients": "Вершки 33%, молочний шоколад, шоколадне печиво, вершкове масло, желатин, вода, солона карамель (цукор, вершки, масло, сіль), арахіс",
+          "weight": "≈ 120 г"
+        }
+      }
+    },
+    {
+      "image": "mousse-coffee.jpg",
+      "category": "mousse-cakes",
+      "price": 129,
+      "allergens": [
+        1,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Coffee Mousse Cake",
+          "slug": "coffee-mousse-cake",
+          "description": "Creamy coffee mousse with white chocolate on a chocolate biscuit base, dusted with cocoa.",
+          "ingredients": "Cream (33% fat), white chocolate, chocolate biscuits, butter, instant coffee, gelatine, water, cocoa, milk or dark chocolate",
+          "weight": "≈ 120 g"
+        },
+        "cs": {
+          "name": "Pěnový dortík Káva",
+          "slug": "penovy-dortik-kava",
+          "description": "Krémová kávová pěna s bílou čokoládou na čokoládovém sušenkovém základu, poprášená kakaem.",
+          "ingredients": "Smetana (33 % tuku), bílá čokoláda, čokoládové sušenky, máslo, instantní káva, želatina, voda, kakao, mléčná nebo hořká čokoláda",
+          "weight": "≈ 120 g"
+        },
+        "uk": {
+          "name": "Мусове тістечко «Кава»",
+          "slug": "musove-tistechko-kava",
+          "description": "Вершковий кавовий мус із білим шоколадом на основі з шоколадного печива, присипаний какао.",
+          "ingredients": "Вершки 33%, білий шоколад, шоколадне печиво, вершкове масло, розчинна кава, желатин, вода, какао, молочний або темний шоколад",
+          "weight": "≈ 120 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-strawberry-cream.jpg",
+      "category": "cake-pops",
+      "price": 59,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Strawberry & Cream Cake Pop",
+          "slug": "strawberry-cream-cake-pop",
+          "description": "A soft strawberry cake ball in white chocolate, sprinkled with freeze-dried strawberries.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, strawberries, cornstarch, white chocolate, freeze-dried strawberries",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Jahoda a smetana",
+          "slug": "cake-pop-jahoda-a-smetana",
+          "description": "Jemná jahodová dortová kulička v bílé čokoládě, posypaná lyofilizovanými jahodami.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, jahody, kukuřičný škrob, bílá čokoláda, lyofilizované jahody",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп «Полуниця з вершками»",
+          "slug": "keik-pop-polunytsia-z-vershkamy",
+          "description": "Ніжна полунична кулька з бісквіта в білому шоколаді, посипана сублімованою полуницею.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, полуниця, кукурудзяний крохмаль, білий шоколад, сублімована полуниця",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-oreo.jpg",
+      "category": "cake-pops",
+      "price": 59,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Oreo Cake Pop",
+          "slug": "oreo-cake-pop",
+          "description": "A creamy Oreo cake ball in white chocolate, covered with cookie crumbs.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, Oreo cookies, white chocolate",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Oreo",
+          "slug": "cake-pop-oreo",
+          "description": "Krémová dortová kulička s Oreo v bílé čokoládě, obsypaná kousky sušenek.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, sušenky Oreo, bílá čokoláda",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп Oreo",
+          "slug": "keik-pop-oreo",
+          "description": "Кремова кулька з бісквіта й Oreo в білому шоколаді, посипана крихтою печива.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, печиво Oreo, білий шоколад",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-chocolate.jpg",
+      "category": "cake-pops",
+      "price": 59,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Chocolate Cake Pop",
+          "slug": "chocolate-cake-pop",
+          "description": "A rich cocoa cake ball in milk chocolate with a crunchy chocolate topping.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, cocoa, milk or dark chocolate, milk chocolate",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Čokoláda",
+          "slug": "cake-pop-cokolada",
+          "description": "Sytá kakaová dortová kulička v mléčné čokoládě s křupavým čokoládovým posypem.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, kakao, mléčná nebo hořká čokoláda, mléčná čokoláda",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп «Шоколадний»",
+          "slug": "keik-pop-shokoladnyi",
+          "description": "Насичена какао-кулька з бісквіта в молочному шоколаді з хрусткою шоколадною посипкою.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, какао, молочний або темний шоколад, молочний шоколад",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-kinder.jpg",
+      "category": "cake-pops",
+      "price": 59,
+      "allergens": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Kinder Cake Pop",
+          "slug": "kinder-cake-pop",
+          "description": "A soft cake ball with a creamy Kinder centre, coated in milk chocolate and sprinkled with crunchy pieces.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, Kinder or hazelnut milk spread, Kinder chocolate, milk chocolate, Kinder Bueno or Kinder Chocolate",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Kinder",
+          "slug": "cake-pop-kinder",
+          "description": "Jemná dortová kulička s krémovým středem Kinder, obalená v mléčné čokoládě a posypaná křupavými kousky.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, pomazánka Kinder nebo mléčná oříšková pasta, čokoláda Kinder, mléčná čokoláda, Kinder Bueno nebo čokoláda Kinder",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп Kinder",
+          "slug": "keik-pop-kinder",
+          "description": "Ніжна кулька з бісквіта з кремовою серединкою Kinder у молочному шоколаді з хрусткою посипкою.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, паста Kinder або горіхово-молочна паста, шоколад Kinder, молочний шоколад, Kinder Bueno або шоколад Kinder",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-pistachio.jpg",
+      "category": "cake-pops",
+      "price": 65,
+      "allergens": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Pistachio Cake Pop",
+          "slug": "pistachio-cake-pop",
+          "description": "A nutty pistachio cake ball in a pastel green coating, sprinkled with chopped pistachios.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, pistachio paste, pistachios, white chocolate, food colouring",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Pistácie",
+          "slug": "cake-pop-pistacie",
+          "description": "Oříšková pistáciová dortová kulička v pastelově zelené polevě, posypaná sekanými pistáciemi.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, pistáciová pasta, pistácie, bílá čokoláda, potravinářské barvivo",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп «Фісташка»",
+          "slug": "keik-pop-fistashka",
+          "description": "Горіхова фісташкова кулька з бісквіта в ніжно-зеленій глазурі, посипана подрібненими фісташками.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, фісташкова паста, фісташки, білий шоколад, харчовий барвник",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-lemon.jpg",
+      "category": "cake-pops",
+      "price": 59,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Lemon Cake Pop",
+          "slug": "lemon-cake-pop",
+          "description": "A fresh lemon cake ball in white chocolate with sunny yellow stripes.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, lemon juice, lemon zest, white chocolate",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Citron",
+          "slug": "cake-pop-citron",
+          "description": "Svěží citronová dortová kulička v bílé čokoládě se slunečně žlutými proužky.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, citronová šťáva, citronová kůra, bílá čokoláda",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп «Лимонний»",
+          "slug": "keik-pop-lymonnyi",
+          "description": "Свіжа лимонна кулька з бісквіта в білому шоколаді із сонячно-жовтими смужками.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, лимонний сік, цедра лимона, білий шоколад",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-blueberry-white-chocolate.jpg",
+      "category": "cake-pops",
+      "price": 59,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Blueberry & White Chocolate Cake Pop",
+          "slug": "blueberry-white-chocolate-cake-pop",
+          "description": "A juicy blueberry cake ball in white chocolate, topped with freeze-dried blueberries.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, blueberries, cornstarch, lemon zest, white chocolate, freeze-dried blueberries",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Borůvka a bílá čokoláda",
+          "slug": "cake-pop-boruvka-a-bila-cokolada",
+          "description": "Šťavnatá borůvková dortová kulička v bílé čokoládě, ozdobená lyofilizovanými borůvkami.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, borůvky, kukuřičný škrob, citronová kůra, bílá čokoláda, lyofilizované borůvky",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп «Чорниця та білий шоколад»",
+          "slug": "keik-pop-chornytsia-ta-bilyi-shokolad",
+          "description": "Соковита чорнична кулька з бісквіта в білому шоколаді, прикрашена сублімованою чорницею.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, чорниця, кукурудзяний крохмаль, цедра лимона, білий шоколад, сублімована чорниця",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "cakepop-banana-caramel.jpg",
+      "category": "cake-pops",
+      "price": 59,
+      "allergens": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Banana & Caramel Cake Pop",
+          "slug": "banana-caramel-cake-pop",
+          "description": "A soft banana cake ball in milk chocolate with caramel stripes and chopped nuts.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, banana, salted caramel (sugar, cream, butter, salt), milk chocolate, chopped nuts",
+          "weight": "≈ 40 g"
+        },
+        "cs": {
+          "name": "Cake pop Banán a karamel",
+          "slug": "cake-pop-banan-a-karamel",
+          "description": "Jemná banánová dortová kulička v mléčné čokoládě s karamelovými proužky a sekanými ořechy.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, banán, slaný karamel (cukr, smetana, máslo, sůl), mléčná čokoláda, sekané ořechy",
+          "weight": "≈ 40 g"
+        },
+        "uk": {
+          "name": "Кейк-поп «Банан і карамель»",
+          "slug": "keik-pop-banan-i-karamel",
+          "description": "Ніжна бананова кулька з бісквіта в молочному шоколаді з карамельними смужками та подрібненими горіхами.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, банан, солона карамель (цукор, вершки, масло, сіль), молочний шоколад, подрібнені горіхи",
+          "weight": "≈ 40 г"
+        }
+      }
+    },
+    {
+      "image": "pannacotta-pistachio-raspberry.jpg",
+      "category": "panna-cotta",
+      "price": 79,
+      "allergens": [
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Pistachio & Raspberry Panna Cotta",
+          "slug": "pistachio-raspberry-panna-cotta",
+          "description": "Creamy pistachio panna cotta with a bright raspberry confit, topped with chopped pistachios.",
+          "ingredients": "Cream (33% fat), milk, white chocolate, pistachio paste, sugar, gelatine, water, salt, raspberry purée, pectin, pistachios",
+          "weight": "≈ 65 g"
+        },
+        "cs": {
+          "name": "Panna cotta Pistácie a malina",
+          "slug": "panna-cotta-pistacie-a-malina",
+          "description": "Krémová pistáciová panna cotta s výrazným malinovým confitem, ozdobená sekanými pistáciemi.",
+          "ingredients": "Smetana (33 % tuku), mléko, bílá čokoláda, pistáciová pasta, cukr, želatina, voda, sůl, malinové pyré, pektin, pistácie",
+          "weight": "≈ 65 g"
+        },
+        "uk": {
+          "name": "Панакота «Фісташка та малина»",
+          "slug": "panakota-fistashka-ta-malyna",
+          "description": "Кремова фісташкова панакота з яскравим малиновим конфі, прикрашена подрібненими фісташками.",
+          "ingredients": "Вершки 33%, молоко, білий шоколад, фісташкова паста, цукор, желатин, вода, сіль, малинове пюре, пектин, фісташки",
+          "weight": "≈ 65 г"
+        }
+      }
+    },
+    {
+      "image": "pannacotta-honey-lavender.jpg",
+      "category": "panna-cotta",
+      "price": 69,
+      "allergens": [
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Honey & Lavender Panna Cotta",
+          "slug": "honey-lavender-panna-cotta",
+          "description": "Delicate panna cotta infused with lavender and sweetened with honey, with a layer of clear honey jelly.",
+          "ingredients": "Cream (33% fat), milk, honey, white chocolate, gelatine, water, dried lavender, salt",
+          "weight": "≈ 65 g"
+        },
+        "cs": {
+          "name": "Panna cotta Med a levandule",
+          "slug": "panna-cotta-med-a-levandule",
+          "description": "Jemná panna cotta s vůní levandule, slazená medem, s vrstvou průzračného medového želé.",
+          "ingredients": "Smetana (33 % tuku), mléko, med, bílá čokoláda, želatina, voda, sušená levandule, sůl",
+          "weight": "≈ 65 g"
+        },
+        "uk": {
+          "name": "Панакота «Мед і лаванда»",
+          "slug": "panakota-med-i-lavanda",
+          "description": "Ніжна панакота, настояна на лаванді та підсолоджена медом, із шаром прозорого медового желе.",
+          "ingredients": "Вершки 33%, молоко, мед, білий шоколад, желатин, вода, сушена лаванда, сіль",
+          "weight": "≈ 65 г"
+        }
+      }
+    },
+    {
+      "image": "pannacotta-pear-caramel.jpg",
+      "category": "panna-cotta",
+      "price": 69,
+      "allergens": [
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Pear & Caramel Panna Cotta",
+          "slug": "pear-caramel-panna-cotta",
+          "description": "Vanilla panna cotta with butter-softened pear pieces and homemade salted caramel.",
+          "ingredients": "Cream (33% fat), pear, milk, white chocolate, sugar, vanilla, gelatine, water, butter, lemon juice, salted caramel (sugar, cream, butter, salt)",
+          "weight": "≈ 65 g"
+        },
+        "cs": {
+          "name": "Panna cotta Hruška a karamel",
+          "slug": "panna-cotta-hruska-a-karamel",
+          "description": "Vanilková panna cotta s kousky hrušek dušených na másle a domácím slaným karamelem.",
+          "ingredients": "Smetana (33 % tuku), hruška, mléko, bílá čokoláda, cukr, vanilka, želatina, voda, máslo, citronová šťáva, slaný karamel (cukr, smetana, máslo, sůl)",
+          "weight": "≈ 65 g"
+        },
+        "uk": {
+          "name": "Панакота «Груша та карамель»",
+          "slug": "panakota-hrusha-ta-karamel",
+          "description": "Ванільна панакота зі шматочками груші, тушкованої на маслі, та домашньою солоною карамеллю.",
+          "ingredients": "Вершки 33%, груша, молоко, білий шоколад, цукор, ваніль, желатин, вода, вершкове масло, лимонний сік, солона карамель (цукор, вершки, масло, сіль)",
+          "weight": "≈ 65 г"
+        }
+      }
+    },
+    {
+      "image": "pannacotta-orange-white-chocolate.jpg",
+      "category": "panna-cotta",
+      "price": 69,
+      "allergens": [
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Orange & White Chocolate Panna Cotta",
+          "slug": "orange-white-chocolate-panna-cotta",
+          "description": "White chocolate panna cotta with orange zest on a layer of fresh orange confit.",
+          "ingredients": "Cream (33% fat), orange juice, white chocolate, milk, sugar, gelatine, water, orange zest, cornstarch, lemon juice, salt",
+          "weight": "≈ 65 g"
+        },
+        "cs": {
+          "name": "Panna cotta Pomeranč a bílá čokoláda",
+          "slug": "panna-cotta-pomeranc-a-bila-cokolada",
+          "description": "Panna cotta z bílé čokolády s pomerančovou kůrou na vrstvě svěžího pomerančového confitu.",
+          "ingredients": "Smetana (33 % tuku), pomerančová šťáva, bílá čokoláda, mléko, cukr, želatina, voda, pomerančová kůra, kukuřičný škrob, citronová šťáva, sůl",
+          "weight": "≈ 65 g"
+        },
+        "uk": {
+          "name": "Панакота «Апельсин і білий шоколад»",
+          "slug": "panakota-apelsyn-i-bilyi-shokolad",
+          "description": "Панакота з білого шоколаду з апельсиновою цедрою на шарі свіжого апельсинового конфі.",
+          "ingredients": "Вершки 33%, апельсиновий сік, білий шоколад, молоко, цукор, желатин, вода, цедра апельсина, кукурудзяний крохмаль, лимонний сік, сіль",
+          "weight": "≈ 65 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-strawberry-cream.jpg",
+      "category": "cakesicles",
+      "price": 89,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Strawberry & Cream Cakesicle",
+          "slug": "strawberry-cream-cakesicle",
+          "description": "Vanilla sponge with cream cheese and a juicy strawberry filling, dipped in white chocolate and topped with freeze-dried strawberries.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, strawberries, cornstarch, white chocolate, freeze-dried strawberries",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Jahoda a smetana",
+          "slug": "dortovy-nanuk-jahoda-a-smetana",
+          "description": "Vanilkový piškot s krémovým sýrem a šťavnatou jahodovou náplní, máčený v bílé čokoládě a ozdobený lyofilizovanými jahodami.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, jahody, kukuřičný škrob, bílá čokoláda, lyofilizované jahody",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл «Полуниця з вершками»",
+          "slug": "keiksikl-polunytsia-z-vershkamy",
+          "description": "Ванільний бісквіт із крем-сиром і соковитою полуничною начинкою в білому шоколаді, із сублімованою полуницею зверху.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, полуниця, кукурудзяний крохмаль, білий шоколад, сублімована полуниця",
+          "weight": "≈ 80 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-oreo.jpg",
+      "category": "cakesicles",
+      "price": 89,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Oreo Cakesicle",
+          "slug": "oreo-cakesicle",
+          "description": "Vanilla sponge with cream and chunks of Oreo cookies, coated in white chocolate and topped with more Oreo.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, Oreo cookies, white chocolate",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Oreo",
+          "slug": "dortovy-nanuk-oreo",
+          "description": "Vanilkový piškot s krémem a kousky sušenek Oreo, obalený v bílé čokoládě a ozdobený dalším Oreem.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, sušenky Oreo, bílá čokoláda",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл Oreo",
+          "slug": "keiksikl-oreo",
+          "description": "Ванільний бісквіт із кремом і шматочками Oreo в білому шоколаді, а зверху ще більше Oreo.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, печиво Oreo, білий шоколад",
+          "weight": "≈ 80 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-chocolate.jpg",
+      "category": "cakesicles",
+      "price": 89,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Chocolate Cakesicle",
+          "slug": "chocolate-cakesicle",
+          "description": "Moist cocoa sponge mixed with cream and melted chocolate, coated in milk chocolate with thin chocolate stripes.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, cocoa, milk or dark chocolate, milk chocolate",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Čokoláda",
+          "slug": "dortovy-nanuk-cokolada",
+          "description": "Vláčný kakaový piškot s krémem a rozpuštěnou čokoládou, obalený v mléčné čokoládě s jemnými čokoládovými proužky.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, kakao, mléčná nebo hořká čokoláda, mléčná čokoláda",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл «Шоколадний»",
+          "slug": "keiksikl-shokoladnyi",
+          "description": "Вологий какао-бісквіт із кремом і розтопленим шоколадом у молочному шоколаді з тонкими шоколадними смужками.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, какао, молочний або темний шоколад, молочний шоколад",
+          "weight": "≈ 80 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-kinder.jpg",
+      "category": "cakesicles",
+      "price": 89,
+      "allergens": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Kinder Cakesicle",
+          "slug": "kinder-cakesicle",
+          "description": "Vanilla sponge with cream and pieces of Kinder Chocolate, a Kinder cream centre and a milk chocolate coating, topped with a piece of Kinder.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, Kinder or hazelnut milk spread, Kinder chocolate, milk chocolate, Kinder Bueno or Kinder Chocolate",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Kinder",
+          "slug": "dortovy-nanuk-kinder",
+          "description": "Vanilkový piškot s krémem a kousky čokolády Kinder, s krémem Kinder uvnitř, obalený v mléčné čokoládě a ozdobený kouskem Kinder.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, pomazánka Kinder nebo mléčná oříšková pasta, čokoláda Kinder, mléčná čokoláda, Kinder Bueno nebo čokoláda Kinder",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл Kinder",
+          "slug": "keiksikl-kinder",
+          "description": "Ванільний бісквіт із кремом і шматочками шоколаду Kinder, з Kinder-кремом усередині, у молочному шоколаді та зі шматочком Kinder зверху.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, паста Kinder або горіхово-молочна паста, шоколад Kinder, молочний шоколад, Kinder Bueno або шоколад Kinder",
+          "weight": "≈ 80 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-pistachio.jpg",
+      "category": "cakesicles",
+      "price": 99,
+      "allergens": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Pistachio Cakesicle",
+          "slug": "pistachio-cakesicle",
+          "description": "Vanilla sponge with pistachio paste, chopped pistachios and a pistachio cream centre, coated in green white chocolate.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, pistachio paste, pistachios, white chocolate, food colouring",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Pistácie",
+          "slug": "dortovy-nanuk-pistacie",
+          "description": "Vanilkový piškot s pistáciovou pastou, sekanými pistáciemi a pistáciovým krémem uvnitř, v zeleně obarvené bílé čokoládě.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, pistáciová pasta, pistácie, bílá čokoláda, potravinářské barvivo",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл «Фісташка»",
+          "slug": "keiksikl-fistashka",
+          "description": "Ванільний бісквіт із фісташковою пастою, подрібненими фісташками та фісташковим кремом усередині, у зеленому білому шоколаді.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, фісташкова паста, фісташки, білий шоколад, харчовий барвник",
+          "weight": "≈ 80 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-lemon.jpg",
+      "category": "cakesicles",
+      "price": 89,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Lemon Cakesicle",
+          "slug": "lemon-cakesicle",
+          "description": "Vanilla sponge with lemon zest and a tangy lemon curd centre, coated in white chocolate with yellow stripes.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, lemon juice, lemon zest, white chocolate",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Citron",
+          "slug": "dortovy-nanuk-citron",
+          "description": "Vanilkový piškot s citronovou kůrou a svěžím citronovým krémem uvnitř, obalený v bílé čokoládě se žlutými proužky.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, citronová šťáva, citronová kůra, bílá čokoláda",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл «Лимонний»",
+          "slug": "keiksikl-lymonnyi",
+          "description": "Ванільний бісквіт із лимонною цедрою та кислуватим лимонним курдом усередині, у білому шоколаді з жовтими смужками.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, лимонний сік, цедра лимона, білий шоколад",
+          "weight": "≈ 80 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-blueberry-white-chocolate.jpg",
+      "category": "cakesicles",
+      "price": 89,
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "locales": {
+        "en": {
+          "name": "Blueberry & White Chocolate Cakesicle",
+          "slug": "blueberry-white-chocolate-cakesicle",
+          "description": "Vanilla sponge with a hint of lemon zest and a blueberry filling, in lilac white chocolate with freeze-dried blueberries.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, blueberries, cornstarch, lemon zest, white chocolate, food colouring, freeze-dried blueberries",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Borůvka a bílá čokoláda",
+          "slug": "dortovy-nanuk-boruvka-a-bila-cokolada",
+          "description": "Vanilkový piškot s nádechem citronové kůry a borůvkovou náplní, v lila bílé čokoládě s lyofilizovanými borůvkami.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, borůvky, kukuřičný škrob, citronová kůra, bílá čokoláda, potravinářské barvivo, lyofilizované borůvky",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл «Чорниця та білий шоколад»",
+          "slug": "keiksikl-chornytsia-ta-bilyi-shokolad",
+          "description": "Ванільний бісквіт із ноткою лимонної цедри та чорничною начинкою в ліловому білому шоколаді із сублімованою чорницею.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, чорниця, кукурудзяний крохмаль, цедра лимона, білий шоколад, харчовий барвник, сублімована чорниця",
+          "weight": "≈ 80 г"
+        }
+      }
+    },
+    {
+      "image": "cakesicle-banana-caramel.jpg",
+      "category": "cakesicles",
+      "price": 89,
+      "allergens": [
+        1,
+        3,
+        6,
+        7,
+        8
+      ],
+      "locales": {
+        "en": {
+          "name": "Banana & Caramel Cakesicle",
+          "slug": "banana-caramel-cakesicle",
+          "description": "Vanilla sponge with ripe banana and a thick salted caramel centre, coated in milk chocolate with caramel stripes and nuts.",
+          "ingredients": "Wheat flour, eggs, sugar, butter, milk, vanilla, cream cheese, condensed milk, banana, salted caramel (sugar, cream, butter, salt), milk chocolate, chopped nuts",
+          "weight": "≈ 80 g"
+        },
+        "cs": {
+          "name": "Dortový nanuk Banán a karamel",
+          "slug": "dortovy-nanuk-banan-a-karamel",
+          "description": "Vanilkový piškot se zralým banánem a hustým slaným karamelem uvnitř, obalený v mléčné čokoládě s karamelovými proužky a ořechy.",
+          "ingredients": "Pšeničná mouka, vejce, cukr, máslo, mléko, vanilka, krémový sýr, kondenzované mléko, banán, slaný karamel (cukr, smetana, máslo, sůl), mléčná čokoláda, sekané ořechy",
+          "weight": "≈ 80 g"
+        },
+        "uk": {
+          "name": "Кейксікл «Банан і карамель»",
+          "slug": "keiksikl-banan-i-karamel",
+          "description": "Ванільний бісквіт зі стиглим бананом і густою солоною карамеллю всередині, у молочному шоколаді з карамельними смужками та горіхами.",
+          "ingredients": "Пшеничне борошно, яйця, цукор, вершкове масло, молоко, ваніль, крем-сир, згущене молоко, банан, солона карамель (цукор, вершки, масло, сіль), молочний шоколад, подрібнені горіхи",
+          "weight": "≈ 80 г"
+        }
+      }
+    }
+  ]
+}
