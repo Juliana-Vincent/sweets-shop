@@ -123,6 +123,7 @@ coverage
 
 .env
 .env*
+.env.live
 !.env.example
 .next
 license.txt
