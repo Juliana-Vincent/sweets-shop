@@ -212,5 +212,10 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {total}"
+  },
+  "Allergens": {
+    "title": "Allergens",
+    "intro": "The numbers match the ones you’ll find on each dessert’s page.",
+    "empty": "The allergen list is on its way."
   }
 }

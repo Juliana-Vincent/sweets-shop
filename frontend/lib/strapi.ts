@@ -144,6 +144,12 @@ export type GiftBannerSection = {
  
 export type Allergen = { id: number; name: string; code: number };
 
+// The allergens page also shows a description and an icon
+export type AllergenDetail = Allergen & {
+  description: string | null;
+  icon: StrapiImage | null;
+};
+
 export type ProductDetail = Product & {
   description: BlocksContent | string | null;
   ingredients: string | null;
@@ -269,6 +275,20 @@ export function getProductsByIds(locale: string, documentIds: string[]) {
   );
 
   return strapiFetch<Product[]>("products", query, locale);
+}
+
+export function getAllergens(locale: string) {
+  const query = qs.stringify(
+    {
+      fields: ["name", "code", "description"],
+      populate: { icon: true },
+      sort: ["code:asc"],
+      pagination: { pageSize: 100 },
+    },
+    { encodeValuesOnly: true },
+  );
+
+  return strapiFetch<AllergenDetail[]>("allergens", query, locale);
 }
 
 export function getShopSettings() {

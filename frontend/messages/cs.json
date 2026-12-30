@@ -224,5 +224,10 @@
     "previous": "Předchozí",
     "next": "Další",
     "pageOf": "Strana {page} z {total}"
+  },
+  "Allergens": {
+    "title": "Alergeny",
+    "intro": "Čísla alergenů odpovídají číslům, která najdete u každého dezertu.",
+    "empty": "Seznam alergenů připravujeme."
   }
 }
