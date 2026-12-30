@@ -21,7 +21,7 @@ export default function ProductGallery({ images, name }: { images: GalleryImage[
           alt={current.alt || name}
           fill
           priority
-          sizes="(min-width: 768px) 90vw, 200vw"
+          sizes="(min-width: 1024px) 50vw, (min-width: 640px) 576px, 100vw"
           className="animate-[fadeIn_.4s_ease] object-cover"
         />
       </div>

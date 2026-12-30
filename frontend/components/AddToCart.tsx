@@ -67,7 +67,7 @@ export default function AddToCart({ product }: { product: ProductDetail }) {
               add(product.documentId, variant, quantity);
               setAdded(true);
             }}
-            className="flex h-15 flex-1 items-center justify-center rounded-full bg-rose px-8 text-lg font-semibold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-15 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-rose px-6 text-lg font-semibold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t("add")}
           </button>

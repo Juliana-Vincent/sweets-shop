@@ -51,7 +51,7 @@ export default async function ProductPage({ params }: Props) {
   const allergens = [...(product.allergens ?? [])].sort((a, b) => a.code - b.code);
 
   return (
-    <><div className="mx-auto max-w-360 px-6 pb-24 pt-4 md:px-24">
+    <><div className="mx-auto max-w-360 px-6 pb-24 pt-4 md:px-12 lg:px-24">
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap gap-2 text-sm text-cocoa-soft md:mb-8">
         <Link href="/" className="hover:text-rose">{t("home")}</Link>
         <span aria-hidden="true">/</span>
@@ -69,12 +69,17 @@ export default async function ProductPage({ params }: Props) {
         <span aria-current="page" className="font-semibold text-cocoa">{product.name}</span>
       </nav>
 
-      <div className="grid gap-10 md:grid-cols-2 md:gap-20">
-        <ProductGallery images={images} name={product.name} />
+      <div className="grid items-start gap-10 md:gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
+        {/* Stacked: photo first, at most ~576px wide so it doesn't fill a whole tablet screen.
+            Desktop: the photo stays in view (sticky) while the info next to it scrolls.
+            top-28 = just below the header (92px tall on desktop) plus a little air. */}
+        <div className="mx-auto w-full max-w-xl lg:sticky lg:top-28 lg:max-w-none">
+          <ProductGallery images={images} name={product.name} />
+        </div>
 
         <div className="flex flex-col gap-7">
           <div className="flex flex-col gap-4">
-            <h1 className="font-display text-5xl leading-none tracking-tight md:text-7xl">
+            <h1 className="font-display text-5xl leading-none tracking-tight text-balance hyphens-auto md:text-6xl xl:text-7xl">
               {product.name}
             </h1>
 
