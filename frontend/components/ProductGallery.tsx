@@ -9,19 +9,19 @@ export default function ProductGallery({ images, name }: { images: GalleryImage[
   const current = images[active];
 
   if (!current) {
-    return <div className="aspect-5/6 rounded-4xl bg-ribbon md:rounded-[44px]" />;
+    return <div className="aspect-8/7 rounded-4xl bg-ribbon md:rounded-[44px]" />;
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-5/6 overflow-hidden rounded-4xl bg-ribbon md:rounded-[44px]">
+      <div className="relative aspect-8/7 overflow-hidden rounded-4xl bg-ribbon md:rounded-[44px]">
         <Image
           key={current.url}
           src={current.url}
           alt={current.alt || name}
           fill
           priority
-          sizes="(min-width: 768px) 45vw, 100vw"
+          sizes="(min-width: 768px) 90vw, 200vw"
           className="animate-[fadeIn_.4s_ease] object-cover"
         />
       </div>

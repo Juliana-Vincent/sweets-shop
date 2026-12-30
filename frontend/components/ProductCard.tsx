@@ -11,13 +11,13 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <Link href={`/products/${product.slug}`} className="group flex flex-col gap-3 md:gap-4">
-      <div className="relative aspect-3/4 overflow-hidden rounded-full bg-ribbon md:aspect-7/10">
+      <div className="relative aspect-8/7 overflow-hidden rounded-3xl bg-ribbon md:rounded-4xl">
         {img && (
           <Image
             src={img}
             alt={image?.alternativeText ?? product.name}
             fill
-            sizes="(min-width: 768px) 25vw, 50vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
               product.available ? "" : "opacity-60 grayscale-40"
             }`}
