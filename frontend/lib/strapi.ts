@@ -291,6 +291,16 @@ export function getAllergens(locale: string) {
   return strapiFetch<AllergenDetail[]>("allergens", query, locale);
 }
 
+export type AllergensPage = {
+  title: string;
+  regulation: string | null;
+  intro: string | null;
+};
+
+export function getAllergensPage(locale: string) {
+  return strapiFetch<AllergensPage>("allergens-page", "", locale);
+}
+
 export function getShopSettings() {
   return strapiFetch<ShopSettings>(
     "shop-setting",

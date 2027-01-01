@@ -215,6 +215,7 @@
   },
   "Allergens": {
     "title": "Allergens",
+    "regulation": "Regulation (EU) No 1169/2011 of the European Parliament and of the Council on the provision of food information to consumers",
     "intro": "The numbers match the ones you’ll find on each dessert’s page.",
     "empty": "The allergen list is on its way."
   }
