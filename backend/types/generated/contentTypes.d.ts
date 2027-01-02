@@ -899,6 +899,10 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     customerLocale: Schema.Attribute.String;
     customerName: Schema.Attribute.String & Schema.Attribute.Required;
+    deliveryAddress: Schema.Attribute.String;
+    deliveryFee: Schema.Attribute.Decimal & Schema.Attribute.DefaultTo<0>;
+    deliveryMethod: Schema.Attribute.Enumeration<['pickup', 'delivery']> &
+      Schema.Attribute.DefaultTo<'pickup'>;
     email: Schema.Attribute.String & Schema.Attribute.Required;
     items: Schema.Attribute.Component<'order.order-item', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -1112,6 +1116,21 @@ export interface ApiShopSettingShopSetting extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    deliveryPrice: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    freeDeliveryOver: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<500>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1120,6 +1139,14 @@ export interface ApiShopSettingShopSetting extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     maxOrdersPerDay: Schema.Attribute.Integer;
     minLeadTimeDays: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<2>;
+    minOrderItems: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<5>;
     pickupAddress: Schema.Attribute.String;
     pickupFriday: Schema.Attribute.Boolean;
     pickupMonday: Schema.Attribute.Boolean;

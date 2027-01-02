@@ -76,7 +76,14 @@
     },
     "method": {
       "on_pickup": "Platba při odběru",
-      "card": "Platba kartou"
+      "card": "Platba kartou",
+      "on_delivery": "Platba při doručení"
+    },
+    "delivery": "Doručení",
+    "free": "Zdarma",
+    "statusDelivery": {
+      "ready": "Připravená k doručení",
+      "completed": "Doručená"
     }
   },
   "Catalog": {
@@ -102,10 +109,13 @@
     "missing": "Tento produkt už není k dispozici.",
     "fixItems": "Odeberte nedostupné položky, abyste mohli pokračovat.",
     "subtotal": "Mezisoučet",
-    "pickupNote": "Den a čas odběru vyberete v dalším kroku.",
     "checkout": "Pokračovat k objednávce",
     "each": "{price} / ks",
-    "variantUnavailable": "Tato varianta už není dostupná."
+    "variantUnavailable": "Tato varianta už není dostupná.",
+    "nextStep": "Den a čas vyberete v dalším kroku.",
+    "nextStepDay": "Den vyberete v dalším kroku.",
+    "freeDelivery": "Doručení zdarma u objednávek nad {amount}.",
+    "minItems": "Minimální objednávka je {min, plural, one {# kus} few {# kusy} other {# kusů}}. Přidejte ještě {missing, plural, one {# kus} few {# kusy} other {# kusů}}."
   },
   "Product": {
     "home": "Domů",
@@ -139,7 +149,7 @@
     "pickupAt": "Místo odběru: {address}",
     "date": "Den odběru",
     "datePlaceholder": "Vyberte den",
-    "noDates": "Momentálně nejsou volné termíny odběru. Zkuste to prosím později.",
+    "noDates": "Momentálně nejsou volné termíny. Zkuste to prosím později.",
     "slot": "Čas odběru",
     "note": "Poznámka k objednávce (nepovinné)",
     "terms": "Souhlasím s <link>obchodními podmínkami</link>.",
@@ -162,12 +172,25 @@
     "browse": "Prohlédnout dezerty",
     "fixCart": "Některé položky v košíku nejsou dostupné.",
     "backToCart": "Zpět do košíku",
+    "fulfilment": "Odběr nebo doručení",
+    "methodPickup": "Osobní odběr",
+    "methodDelivery": "Doručení na adresu",
+    "delivery": "Doručení",
+    "free": "Zdarma",
+    "deliveryHint": "{price}, nad {amount} zdarma",
+    "street": "Ulice a číslo",
+    "city": "Město",
+    "zip": "PSČ",
+    "deliveryDate": "Den doručení",
+    "deliverySlot": "Čas doručení",
+    "payOnDelivery": "Při doručení",
+    "payOnDeliveryHint": "Zaplatíte při převzetí",
     "errors": {
       "name": "Vyplňte jméno a příjmení (alespoň 2 znaky).",
       "email": "E-mail nevypadá správně. Zkontrolujte ho, např. jana@example.cz.",
       "phone": "Telefonní číslo nevypadá správně. Použijte číslice, např. +420 777 123 456.",
-      "pickupDate": "Vyberte den odběru.",
-      "pickupSlot": "Vyberte čas odběru.",
+      "pickupDate": "Vyberte den.",
+      "pickupSlot": "Vyberte čas.",
       "note": "Poznámka je příliš dlouhá.",
       "terms": "Pro odeslání je nutný souhlas s obchodními podmínkami.",
       "invalid": "Zkontrolujte prosím zvýrazněná pole.",
@@ -178,7 +201,12 @@
       "paymentMethod": "Vyberte způsob platby.",
       "emailRequired": "Vyplňte e-mail, pošleme vám na něj potvrzení.",
       "phoneRequired": "Vyplňte telefon, kdybychom vás potřebovali kontaktovat kvůli objednávce.",
-      "invalidCount": "{count, plural, one {Opravte prosím zvýrazněné pole.} few {Opravte prosím # zvýrazněná pole.} other {Opravte prosím # zvýrazněných polí.}}"
+      "invalidCount": "{count, plural, one {Opravte prosím zvýrazněné pole.} few {Opravte prosím # zvýrazněná pole.} other {Opravte prosím # zvýrazněných polí.}}",
+      "deliveryMethod": "Doručení teď není dostupné. Vyberte osobní odběr.",
+      "street": "Vyplňte ulici a číslo domu.",
+      "city": "Vyplňte město.",
+      "zip": "PSČ musí mít 5 číslic, např. 602 00.",
+      "minItems": "Minimální objednávka je {min, plural, one {# kus} few {# kusy} other {# kusů}}."
     },
     "success": {
       "title": "Děkujeme za objednávku!",
@@ -200,7 +228,10 @@
       "note": "Poznámka",
       "payment": "Zaplatíte při odběru.",
       "paymentCard": "Zaplaceno kartou.",
-      "questions": "Máte dotaz? Stačí odpovědět na tento e-mail."
+      "questions": "Máte dotaz? Stačí odpovědět na tento e-mail.",
+      "delivery": "Doručení",
+      "free": "Zdarma",
+      "paymentDelivery": "Zaplatíte při doručení."
     },
     "owner": {
       "subject": "Nová objednávka {number} na {date}",
@@ -212,7 +243,11 @@
       "open": "Otevřít objednávky ve Strapi",
       "payment": "Platba",
       "paidCard": "Zaplaceno kartou",
-      "onPickup": "Při odběru"
+      "onPickup": "Při odběru",
+      "delivery": "Doručení",
+      "address": "Adresa",
+      "free": "Zdarma",
+      "onDelivery": "Při doručení"
     }
   },
   "Articles": {

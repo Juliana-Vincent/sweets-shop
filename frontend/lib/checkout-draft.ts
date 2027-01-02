@@ -6,11 +6,12 @@
 
 const KEY = "sweet-moment-checkout";
 
-const TEXT_FIELDS = ["name", "email", "phone", "pickupDate", "pickupSlot", "note"] as const;
+const TEXT_FIELDS = ["name", "email", "phone", "street", "city", "zip", "pickupDate", "pickupSlot", "note"] as const;
 type TextField = (typeof TEXT_FIELDS)[number];
 
 export type CheckoutDraft = Partial<Record<TextField, string>> & {
   paymentMethod?: "card" | "on_pickup";
+  deliveryMethod?: "pickup" | "delivery";
 };
 
 export function readCheckoutDraft(): CheckoutDraft {
@@ -28,6 +29,9 @@ export function readCheckoutDraft(): CheckoutDraft {
     if (data.paymentMethod === "card" || data.paymentMethod === "on_pickup") {
       draft.paymentMethod = data.paymentMethod;
     }
+    if (data.deliveryMethod === "pickup" || data.deliveryMethod === "delivery") {
+      draft.deliveryMethod = data.deliveryMethod;
+    }
     return draft;
   } catch {
     return {}; // storage blocked (e.g. some private modes) or broken JSON
@@ -40,6 +44,8 @@ export function saveCheckoutDraft(form: HTMLFormElement) {
   for (const field of TEXT_FIELDS) draft[field] = String(fd.get(field) ?? "");
   const method = fd.get("paymentMethod");
   if (method === "card" || method === "on_pickup") draft.paymentMethod = method;
+  const delivery = fd.get("deliveryMethod");
+  if (delivery === "pickup" || delivery === "delivery") draft.deliveryMethod = delivery;
 
   try {
     sessionStorage.setItem(KEY, JSON.stringify(draft));

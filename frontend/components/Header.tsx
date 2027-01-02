@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { strapiMedia, type Global } from "@/lib/strapi";
 import StickyHeader from "./StickyHeader";
-import SmartLink from "./SmartLink";
+import NavLinks from "./NavLinks";
 import LanguageSwitcher from "./LanguageSwitcher";
 import CartButton from "./CartButton";
 import { getUser } from "@/lib/auth";
@@ -37,9 +37,7 @@ export default async function Header({ global }: { global: Global | null }) {
           </Link>
 
           <nav aria-label={t("mainMenu")} className="hidden gap-9 font-medium lg:flex">
-            {global?.navLinks.map((link) => (
-              <SmartLink key={link.id} link={link} className="hover:text-rose" />
-            ))}
+            <NavLinks links={global?.navLinks ?? []} />
           </nav>
           
 

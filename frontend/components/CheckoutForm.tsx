@@ -5,12 +5,14 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useCart, useCartHydrated } from "@/lib/cart-store";
 import { getPickupDates, type PickupRules } from "@/lib/pickup";
+import { countItems, getDeliveryFee, type OrderRules } from "@/lib/order-rules";
 import { loadCartLines, type ResolvedCartLine } from "@/app/[locale]/cart/actions";
 import { placeOrder } from "@/app/[locale]/checkout/actions";
 import { clearCheckoutDraft, readCheckoutDraft, saveCheckoutDraft } from "@/lib/checkout-draft";
 
 type Props = {
   rules: PickupRules;
+  orderRules: OrderRules;
   slots: string[];
   pickupAddress: string | null;
   paymentCancelled: boolean;
@@ -23,7 +25,20 @@ const inputClass =
 const selectArrow = `appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234A2A22' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")] bg-[position:right_16px_center] bg-no-repeat pr-12`;
 
 // Fields that can show an error, in the order they appear on the page
-const FIELDS = ["name", "email", "phone", "pickupDate", "pickupSlot", "paymentMethod", "note", "terms"] as const;
+const FIELDS = [
+  "name",
+  "email",
+  "phone",
+  "deliveryMethod",
+  "street",
+  "city",
+  "zip",
+  "pickupDate",
+  "pickupSlot",
+  "paymentMethod",
+  "note",
+  "terms",
+] as const;
 type Field = (typeof FIELDS)[number];
 // Field → key of its message under Checkout.errors
 type FieldErrors = Partial<Record<Field, string>>;
@@ -33,8 +48,9 @@ const isField = (name: string): name is Field => (FIELDS as readonly string[]).i
 // Same rules as the server (checkout/actions.ts); the server still checks again
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[0-9 ()-]{9,20}$/;
+const ZIP_RE = /^\d{3} ?\d{2}$/; // Czech postal code: 602 00 or 60200
 
-function validate(fd: FormData): FieldErrors {
+function validate(fd: FormData, hasSlots: boolean): FieldErrors {
   const value = (name: string) => String(fd.get(name) ?? "").trim();
   const errors: FieldErrors = {};
 
@@ -48,8 +64,14 @@ function validate(fd: FormData): FieldErrors {
   if (!phone) errors.phone = "phoneRequired";
   else if (!PHONE_RE.test(phone)) errors.phone = "phone";
 
+  if (value("deliveryMethod") === "delivery") {
+    if (value("street").length < 3) errors.street = "street";
+    if (value("city").length < 2) errors.city = "city";
+    if (!ZIP_RE.test(value("zip"))) errors.zip = "zip";
+  }
+
   if (!value("pickupDate")) errors.pickupDate = "pickupDate";
-  if (!value("pickupSlot")) errors.pickupSlot = "pickupSlot";
+  if (hasSlots && !value("pickupSlot")) errors.pickupSlot = "pickupSlot";
   if (value("note").length > 1000) errors.note = "note";
   if (fd.get("terms") !== "on") errors.terms = "terms";
 
@@ -68,7 +90,7 @@ function focusFirstError(form: HTMLFormElement, errors: FieldErrors) {
   });
 }
 
-export default function CheckoutForm({ rules, slots, pickupAddress, paymentCancelled, defaults }: Props) {
+export default function CheckoutForm({ rules, orderRules, slots, pickupAddress, paymentCancelled, defaults }: Props) {
   const t = useTranslations("Checkout");
   const format = useFormatter();
   const locale = useLocale();
@@ -85,6 +107,11 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
   // What the customer typed before (e.g. before switching language). Read once, on the first render.
   const [draft] = useState(readCheckoutDraft);
   const [paymentMethod, setPaymentMethod] = useState<"card" | "on_pickup">(draft.paymentMethod ?? "card");
+  const canDeliver = orderRules.deliveryPrice !== null;
+  const [deliveryMethod, setDeliveryMethod] = useState<"pickup" | "delivery">(
+    canDeliver && draft.deliveryMethod === "delivery" ? "delivery" : "pickup",
+  );
+  const isDelivery = deliveryMethod === "delivery";
   const [pending, startTransition] = useTransition();
 
   // Reload only when lines are added or removed, not when quantities change
@@ -154,7 +181,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
     const form = event.currentTarget;
     const fd = new FormData(form);
 
-    const errors = validate(fd);
+    const errors = validate(fd, slots.length > 0);
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setFormError("invalid");
@@ -174,6 +201,10 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
         phone: String(fd.get("phone") ?? ""),
         pickupDate: String(fd.get("pickupDate") ?? ""),
         pickupSlot: String(fd.get("pickupSlot") ?? ""),
+        deliveryMethod,
+        street: String(fd.get("street") ?? ""),
+        city: String(fd.get("city") ?? ""),
+        zip: String(fd.get("zip") ?? ""),
         note: String(fd.get("note") ?? ""),
         paymentMethod,
         terms: fd.get("terms") === "on",
@@ -247,6 +278,21 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
     );
   }
 
+  const itemCount = countItems(items);
+  if (itemCount < orderRules.minItems) {
+    return (
+      <div className="flex flex-col items-center gap-6 rounded-[36px] bg-milk px-6 py-20 text-center">
+        <p className="font-display text-3xl text-balance">{t("errors.minItems", { min: orderRules.minItems })}</p>
+        <Link
+          href="/cart"
+          className="flex h-14 items-center rounded-full bg-rose px-8 font-semibold text-white hover:brightness-95"
+        >
+          {t("backToCart")}
+        </Link>
+      </div>
+    );
+  }
+
   const errorCount = Object.keys(fieldErrors).length;
   const formMessage =
     formError === "invalid"
@@ -254,10 +300,12 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
         ? t("errors.invalidCount", { count: errorCount })
         : null // everything fixed, nothing to say
       : formError
-        ? t(`errors.${formError}`)
+        ? t(`errors.${formError}`, { min: orderRules.minItems })
         : null;
 
-  const total = view.reduce((sum, { item, product }) => sum + (product?.price ?? 0) * item.quantity, 0);
+  const subtotal = view.reduce((sum, { item, product }) => sum + (product?.price ?? 0) * item.quantity, 0);
+  const deliveryFee = getDeliveryFee(orderRules, subtotal);
+  const total = subtotal + (isDelivery ? deliveryFee : 0);
 
   return (
     <form onSubmit={onSubmit} onChange={onFormChange} noValidate className="relative grid items-start gap-10 lg:grid-cols-[1fr_400px] lg:gap-14">
@@ -286,9 +334,66 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
         </fieldset>
 
         <fieldset className="flex flex-col gap-5">
-          <legend className="mb-4 font-display text-3xl">{t("pickup")}</legend>
+          <legend className="mb-4 font-display text-3xl">{canDeliver ? t("fulfilment") : t("pickup")}</legend>
 
-          {pickupAddress && (
+          {canDeliver && (
+            <div className="flex flex-col gap-3">
+              {(
+                [
+                  ["pickup", t("methodPickup"), t("free")],
+                  [
+                    "delivery",
+                    t("methodDelivery"),
+                    deliveryFee === 0
+                      ? t("free")
+                      : t("deliveryHint", { price: money(deliveryFee), amount: money(orderRules.freeDeliveryOver) }),
+                  ],
+                ] as const
+              ).map(([value, label, hint]) => (
+                <label
+                  key={value}
+                  className="flex cursor-pointer items-center gap-4 rounded-2xl border-[1.5px] border-line bg-milk p-4 has-checked:border-rose has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-rose"
+                >
+                  <input
+                    type="radio"
+                    name="deliveryMethod"
+                    value={value}
+                    checked={deliveryMethod === value}
+                    onChange={() => setDeliveryMethod(value)}
+                    className="size-5 shrink-0 accent-rose"
+                  />
+                  <span className="flex flex-col">
+                    <span className="font-semibold">{label}</span>
+                    <span className="text-sm text-cocoa-soft">{hint}</span>
+                  </span>
+                </label>
+              ))}
+              {errorText("deliveryMethod")}
+
+              {/* Hidden, not removed, so a typed address survives switching to pickup and back */}
+              <div hidden={!isDelivery} className="mt-2 flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="street" className="font-medium">{t("street")}</label>
+                  <input id="street" name="street" autoComplete="street-address" maxLength={150} defaultValue={draft.street ?? ""} className={inputClass} {...aria("street")} />
+                  {errorText("street")}
+                </div>
+                <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="city" className="font-medium">{t("city")}</label>
+                  <input id="city" name="city" autoComplete="address-level2" maxLength={100} defaultValue={draft.city ?? ""} className={inputClass} {...aria("city")} />
+                  {errorText("city")}
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="zip" className="font-medium">{t("zip")}</label>
+                  <input id="zip" name="zip" autoComplete="postal-code" inputMode="numeric" maxLength={10} defaultValue={draft.zip ?? ""} className={inputClass} {...aria("zip")} />
+                  {errorText("zip")}
+                </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {!isDelivery && pickupAddress && (
             <p className="rounded-2xl bg-milk px-4 py-3 text-cocoa-soft">
               {t("pickupAt", { address: pickupAddress })}
             </p>
@@ -298,7 +403,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
             <p role="alert" className="rounded-2xl bg-ribbon px-4 py-3 font-medium">{t("noDates")}</p>
           ) : (
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="pickupDate" className="font-medium">{t("date")}</label>
+              <label htmlFor="pickupDate" className="font-medium">{isDelivery ? t("deliveryDate") : t("date")}</label>
               <select
                 id="pickupDate"
                 name="pickupDate"
@@ -317,29 +422,32 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
             </div>
           )}
 
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1.5 font-medium">{t("slot")}</legend>
-            <div className="flex flex-wrap gap-2">
-              {slots.map((slot) => (
-                <label
-                  key={slot}
-                  className="flex h-11 cursor-pointer items-center rounded-full border-[1.5px] border-line bg-milk px-5 font-semibold has-checked:border-cocoa has-checked:bg-cocoa has-checked:text-milk has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-rose"
-                >
-                  <input
-                    type="radio"
-                    name="pickupSlot"
-                    value={slot}
-                    required
-                    defaultChecked={draft.pickupSlot === slot}
-                    className="sr-only"
-                    {...aria("pickupSlot")}
-                  />
-                  {slot}
-                </label>
-              ))}
-            </div>
-            {errorText("pickupSlot")}
-          </fieldset>
+          {/* No times set up in Strapi → no heading and nothing to choose */}
+          {slots.length > 0 && (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-1.5 font-medium">{isDelivery ? t("deliverySlot") : t("slot")}</legend>
+              <div className="flex flex-wrap gap-2">
+                {slots.map((slot) => (
+                  <label
+                    key={slot}
+                    className="flex h-11 cursor-pointer items-center rounded-full border-[1.5px] border-line bg-milk px-5 font-semibold has-checked:border-cocoa has-checked:bg-cocoa has-checked:text-milk has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-rose"
+                  >
+                    <input
+                      type="radio"
+                      name="pickupSlot"
+                      value={slot}
+                      required
+                      defaultChecked={draft.pickupSlot === slot}
+                      className="sr-only"
+                      {...aria("pickupSlot")}
+                    />
+                    {slot}
+                  </label>
+                ))}
+              </div>
+              {errorText("pickupSlot")}
+            </fieldset>
+          )}
         </fieldset>
 
         <fieldset className="flex flex-col gap-3">
@@ -348,7 +456,11 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
           {(
             [
               ["card", t("payCard"), t("payCardHint")],
-              ["on_pickup", t("payOnPickup"), t("payOnPickupHint")],
+              [
+                "on_pickup",
+                isDelivery ? t("payOnDelivery") : t("payOnPickup"),
+                isDelivery ? t("payOnDeliveryHint") : t("payOnPickupHint"),
+              ],
             ] as const
           ).map(([value, label, hint]) => (
             <label
@@ -361,7 +473,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
                 value={value}
                 checked={paymentMethod === value}
                 onChange={() => setPaymentMethod(value)}
-                className="size-5 accent-rose"
+                className="size-5 shrink-0 accent-rose"
               />
               <span className="flex flex-col">
                 <span className="font-semibold">{label}</span>
@@ -389,7 +501,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
 
         <div className="flex flex-col gap-3">
           <label className="flex items-start gap-3">
-            <input type="checkbox" name="terms" required className="mt-1 size-5 accent-rose" {...aria("terms")} />
+            <input type="checkbox" name="terms" required className="mt-1 size-5 shrink-0 accent-rose" {...aria("terms")} />
             <span>
               {t.rich("terms", {
                 link: (chunks) => (
@@ -403,7 +515,7 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
           {errorText("terms")}
 
           <label className="flex items-start gap-3">
-            <input type="checkbox" name="marketing" className="mt-1 size-5 accent-rose" />
+            <input type="checkbox" name="marketing" className="mt-1 size-5 shrink-0 accent-rose" />
             <span>{t("marketing")}</span>
           </label>
         </div>
@@ -436,6 +548,13 @@ export default function CheckoutForm({ rules, slots, pickupAddress, paymentCance
             ) : null,
           )}
         </ul>
+
+        {isDelivery && (
+          <div className="flex items-baseline justify-between border-t border-line pt-4">
+            <span>{t("delivery")}</span>
+            <span className="font-semibold">{deliveryFee === 0 ? t("free") : money(deliveryFee)}</span>
+          </div>
+        )}
 
         <div className="flex items-baseline justify-between border-t border-line pt-4">
           <span className="text-lg">{t("total")}</span>

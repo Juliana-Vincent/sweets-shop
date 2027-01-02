@@ -76,7 +76,14 @@
     },
     "method": {
       "on_pickup": "Pay at pickup",
-      "card": "Paid by card"
+      "card": "Paid by card",
+      "on_delivery": "Pay on delivery"
+    },
+    "delivery": "Delivery",
+    "free": "Free",
+    "statusDelivery": {
+      "ready": "Ready for delivery",
+      "completed": "Delivered"
     }
   },
   "Catalog": {
@@ -102,10 +109,13 @@
     "missing": "This product is no longer available.",
     "fixItems": "Remove unavailable items to continue.",
     "subtotal": "Subtotal",
-    "pickupNote": "You'll choose the pickup day and time in the next step.",
     "checkout": "Continue to checkout",
     "each": "{price} each",
-    "variantUnavailable": "This variant is no longer available."
+    "variantUnavailable": "This variant is no longer available.",
+    "nextStep": "You'll choose the day and time in the next step.",
+    "nextStepDay": "You'll choose the day in the next step.",
+    "freeDelivery": "Free delivery on orders over {amount}.",
+    "minItems": "The minimum order is {min, plural, one {# item} other {# items}}. Add {missing} more."
   },
   "Product": {
     "home": "Home",
@@ -139,7 +149,7 @@
     "pickupAt": "Pickup address: {address}",
     "date": "Pickup day",
     "datePlaceholder": "Choose a day",
-    "noDates": "There are no pickup dates available right now. Please try again later.",
+    "noDates": "There are no dates available right now. Please try again later.",
     "slot": "Pickup time",
     "note": "Order note (optional)",
     "terms": "I agree to the <link>terms and conditions</link>.",
@@ -162,12 +172,25 @@
     "browse": "Browse desserts",
     "fixCart": "Some items in your cart are unavailable.",
     "backToCart": "Back to cart",
+    "fulfilment": "Pickup or delivery",
+    "methodPickup": "Pickup",
+    "methodDelivery": "Delivery to your address",
+    "delivery": "Delivery",
+    "free": "Free",
+    "deliveryHint": "{price}, free on orders over {amount}",
+    "street": "Street and number",
+    "city": "City",
+    "zip": "Postal code",
+    "deliveryDate": "Delivery day",
+    "deliverySlot": "Delivery time",
+    "payOnDelivery": "On delivery",
+    "payOnDeliveryHint": "Pay when you receive your order",
     "errors": {
       "name": "Please enter your full name (at least 2 characters).",
       "email": "This email doesn't look right. Please check it, e.g. jana@example.com.",
       "phone": "This phone number doesn't look right. Use digits, e.g. +420 777 123 456.",
-      "pickupDate": "Please choose a pickup day.",
-      "pickupSlot": "Please choose a pickup time.",
+      "pickupDate": "Please choose a day.",
+      "pickupSlot": "Please choose a time.",
       "note": "The note is too long.",
       "terms": "You need to agree to the terms and conditions.",
       "invalid": "Please check the highlighted fields.",
@@ -178,7 +201,12 @@
       "paymentMethod": "Please choose a payment method.",
       "emailRequired": "Please enter your email, so we can send you the confirmation.",
       "phoneRequired": "Please enter your phone number, in case we need to reach you about the order.",
-      "invalidCount": "{count, plural, one {Please fix the highlighted field.} other {Please fix the # highlighted fields.}}"
+      "invalidCount": "{count, plural, one {Please fix the highlighted field.} other {Please fix the # highlighted fields.}}",
+      "deliveryMethod": "Delivery isn't available right now. Please choose pickup.",
+      "street": "Please enter your street and house number.",
+      "city": "Please enter your city.",
+      "zip": "The postal code needs 5 digits, e.g. 602 00.",
+      "minItems": "The minimum order is {min, plural, one {# item} other {# items}}."
     },
     "success": {
       "title": "Thank you for your order!",
@@ -200,7 +228,10 @@
       "note": "Note",
       "payment": "You'll pay at pickup.",
       "paymentCard": "Paid by card.",
-      "questions": "Any questions? Just reply to this email."
+      "questions": "Any questions? Just reply to this email.",
+      "delivery": "Delivery",
+      "free": "Free",
+      "paymentDelivery": "You'll pay on delivery."
     }
   },
   "Articles": {

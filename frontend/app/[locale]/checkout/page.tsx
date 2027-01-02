@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { getShopSettings } from "@/lib/strapi";
 import { toPickupRules } from "@/lib/pickup";
+import { toOrderRules, toSlots } from "@/lib/order-rules";
 import { getUser } from "@/lib/auth";
 import CheckoutForm from "@/components/CheckoutForm";
 
@@ -28,7 +29,8 @@ export default async function CheckoutPage({
       </h1>
       <CheckoutForm
         rules={toPickupRules(settings)}
-        slots={(settings.pickupSlots ?? []).map((s) => s.label)}
+        orderRules={toOrderRules(settings)}
+        slots={toSlots(settings)}
         pickupAddress={settings.pickupAddress}
         paymentCancelled={payment === "cancelled"}
         defaults={{

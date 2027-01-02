@@ -54,7 +54,20 @@ function layout(title: string, body: string) {
 </html>`;
 }
 
-function itemsTable(order: OrderEmail, money: (v: number) => string, totalLabel: string) {
+// "Free" or the price; null for pickup orders, which have no delivery line
+const feeText = (order: OrderEmail, money: (v: number) => string, free: string) =>
+  order.deliveryMethod === "delivery" ? (order.deliveryFee > 0 ? money(order.deliveryFee) : free) : null;
+
+// "Friday 8 January, 14:00–16:00", or just the day when there are no times
+const whenText = (order: OrderEmail, date: (d: string) => string) =>
+  [date(order.pickupDate), order.pickupSlot].filter(Boolean).join(", ");
+
+function itemsTable(
+  order: OrderEmail,
+  money: (v: number) => string,
+  labels: { total: string; delivery: string; free: string },
+) {
+  const fee = feeText(order, money, labels.free);
   const rows = order.items
     .map(
       (i) => `<tr>
@@ -68,8 +81,16 @@ function itemsTable(order: OrderEmail, money: (v: number) => string, totalLabel:
 
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;font-size:16px;">
     ${rows}
+    ${
+      fee
+        ? `<tr>
+        <td style="padding:8px 0;border-bottom:1px solid #EACFC6;">${esc(labels.delivery)}</td>
+        <td style="padding:8px 0;border-bottom:1px solid #EACFC6;text-align:right;white-space:nowrap;">${esc(fee)}</td>
+      </tr>`
+        : ""
+    }
     <tr>
-      <td style="padding:12px 0 0;font-weight:bold;">${esc(totalLabel)}</td>
+      <td style="padding:12px 0 0;font-weight:bold;">${esc(labels.total)}</td>
       <td style="padding:12px 0 0;text-align:right;font-weight:bold;white-space:nowrap;">${money(order.total)}</td>
     </tr>
   </table>`;
@@ -81,8 +102,13 @@ export async function sendOrderConfirmation(order: OrderEmail) {
   const locale = order.customerLocale;
   const t = await getTranslations({ locale, namespace: "Email.customer" });
   const { money, date } = await helpers(locale);
-  const when = `${date(order.pickupDate)}, ${order.pickupSlot}`;
-  const paymentLine = order.paymentMethod === "card" ? t("paymentCard") : t("payment");
+  const when = whenText(order, date);
+  const isDelivery = order.deliveryMethod === "delivery";
+  const whenLabel = isDelivery ? t("delivery") : t("pickup");
+  const address = isDelivery ? order.deliveryAddress : order.pickupAddress;
+  const labels = { total: t("total"), delivery: t("delivery"), free: t("free") };
+  const fee = feeText(order, money, labels.free);
+  const paymentLine = order.paymentMethod === "card" ? t("paymentCard") : isDelivery ? t("paymentDelivery") : t("payment");
 
   const html = layout(
     esc(t("title")),
@@ -90,9 +116,9 @@ export async function sendOrderConfirmation(order: OrderEmail) {
       p(esc(t("greeting", { name: order.customerName }))),
       p(esc(t("intro"))),
       p(`<strong>${esc(t("number"))}:</strong> ${esc(order.orderNumber)}`),
-      p(`<strong>${esc(t("pickup"))}:</strong> ${esc(when)}`),
-      order.pickupAddress ? p(`<strong>${esc(t("address"))}:</strong> ${esc(order.pickupAddress)}`) : "",
-      itemsTable(order, money, t("total")),
+      p(`<strong>${esc(whenLabel)}:</strong> ${esc(when)}`),
+      address ? p(`<strong>${esc(t("address"))}:</strong> ${esc(address)}`) : "",
+      itemsTable(order, money, labels),
       order.note ? p(`<strong>${esc(t("note"))}:</strong> ${esc(order.note)}`) : "",
       p(esc(paymentLine)),
       `<p style="margin:0;font-size:14px;color:#765249;">${esc(t("questions"))}</p>`,
@@ -106,10 +132,11 @@ export async function sendOrderConfirmation(order: OrderEmail) {
     t("intro"),
     "",
     `${t("number")}: ${order.orderNumber}`,
-    `${t("pickup")}: ${when}`,
-    order.pickupAddress ? `${t("address")}: ${order.pickupAddress}` : "",
+    `${whenLabel}: ${when}`,
+    address ? `${t("address")}: ${address}` : "",
     "",
     ...order.items.map((i) => `${i.productName} × ${i.quantity}: ${money(i.lineTotal)}`),
+    fee ? `${labels.delivery}: ${fee}` : "",
     `${t("total")}: ${money(order.total)}`,
     order.note ? `\n${t("note")}: ${order.note}` : "",
     "",
@@ -133,21 +160,27 @@ export async function sendOwnerNotification(order: OrderEmail) {
   // The owner always gets Czech
   const t = await getTranslations({ locale: "cs", namespace: "Email.owner" });
   const { money, date } = await helpers("cs");
-  const when = `${date(order.pickupDate)}, ${order.pickupSlot}`;
-  const paymentLabel = order.paymentMethod === "card" ? t("paidCard") : t("onPickup");
+  const when = whenText(order, date);
+  const isDelivery = order.deliveryMethod === "delivery";
+  const whenLabel = isDelivery ? t("delivery") : t("pickup");
+  const address = isDelivery ? order.deliveryAddress : order.pickupAddress;
+  const labels = { total: t("total"), delivery: t("delivery"), free: t("free") };
+  const fee = feeText(order, money, labels.free);
+  const paymentLabel = order.paymentMethod === "card" ? t("paidCard") : isDelivery ? t("onDelivery") : t("onPickup");
   const adminUrl = `${STRAPI_URL}/admin/content-manager/collection-types/api::order.order`;
 
   const html = layout(
     esc(t("title", { number: order.orderNumber })),
     [
-      p(`<strong>${esc(t("pickup"))}:</strong> ${esc(when)}`),
+      p(`<strong>${esc(whenLabel)}:</strong> ${esc(when)}`),
+      isDelivery && address ? p(`<strong>${esc(t("address"))}:</strong> ${esc(address)}`) : "",
       p(`<strong>${esc(t("payment"))}:</strong> ${esc(paymentLabel)}`),
       p(
         `<strong>${esc(t("customer"))}:</strong> ${esc(order.customerName)}<br>` +
           `<a href="mailto:${esc(order.email)}" style="color:#A3475A;">${esc(order.email)}</a><br>` +
           `<a href="tel:${esc(order.phone)}" style="color:#A3475A;">${esc(order.phone)}</a>`,
       ),
-      itemsTable(order, money, t("total")),
+      itemsTable(order, money, labels),
       order.note ? p(`<strong>${esc(t("note"))}:</strong> ${esc(order.note)}`) : "",
       p(`<a href="${esc(adminUrl)}" style="color:#A3475A;font-weight:bold;">${esc(t("open"))}</a>`),
     ].join(""),
@@ -155,11 +188,13 @@ export async function sendOwnerNotification(order: OrderEmail) {
 
   const text = [
     t("title", { number: order.orderNumber }),
-    `${t("pickup")}: ${when}`,
+    `${whenLabel}: ${when}`,
+    isDelivery && address ? `${t("address")}: ${address}` : "",
     `${t("payment")}: ${paymentLabel}`,
     `${t("customer")}: ${order.customerName}, ${order.email}, ${order.phone}`,
     "",
     ...order.items.map((i) => `${i.productName} × ${i.quantity}: ${money(i.lineTotal)}`),
+    fee ? `${labels.delivery}: ${fee}` : "",
     `${t("total")}: ${money(order.total)}`,
     order.note ? `\n${t("note")}: ${order.note}` : "",
     "",

@@ -106,6 +106,9 @@ export type ShopSettings = {
   minLeadTimeDays: number | null;
   bookingWindowDays: number | null;
   maxOrdersPerDay: number | null;
+  minOrderItems: number | null;
+  deliveryPrice: number | null;
+  freeDeliveryOver: number | null;
   pickupMonday: boolean;
   pickupTuesday: boolean;
   pickupWednesday: boolean;

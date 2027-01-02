@@ -2,6 +2,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { findActiveLink } from "@/lib/links";
 import type { StrapiLink } from "@/lib/strapi";
 import SmartLink from "./SmartLink";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -17,6 +18,7 @@ export default function MobileMenu({ links, isLoggedIn }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
   const locale = useLocale();
+  const active = findActiveLink(links, pathname);
 
   const open = () => {
     const dialog = dialogRef.current;
@@ -108,7 +110,8 @@ export default function MobileMenu({ links, isLoggedIn }: Props) {
                 <div key={link.id} className={styles.item} style={order(i)}>
                   <SmartLink
                     link={link}
-                    className="block border-b border-line py-4 font-display text-3xl hover:text-rose"
+                    active={link === active}
+                    className="block border-b border-line py-4 font-display text-3xl hover:text-rose aria-[current]:text-rose"
                   />
                 </div>
               ))}

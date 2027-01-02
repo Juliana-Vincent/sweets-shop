@@ -19,7 +19,10 @@ export type NewOrder = {
   email: string;
   phone: string;
   pickupDate: string;
-  pickupSlot: string;
+  pickupSlot: string | null; // null when no times are set up in Strapi
+  deliveryMethod: "pickup" | "delivery";
+  deliveryAddress: string | null;
+  deliveryFee: number;
   note: string;
   items: OrderItem[];
   total: number;
@@ -139,6 +142,8 @@ export type OrderSummary = {
   paymentMethod: NewOrder["paymentMethod"];
   pickupDate: string;
   pickupSlot: string | null;
+  deliveryMethod: NewOrder["deliveryMethod"] | null; // null on orders from before delivery existed
+  deliveryFee: number | null;
   total: number;
   createdAt: string;
   items: OrderItem[];
@@ -155,6 +160,8 @@ export async function getOrdersForUser(userId: number) {
         "paymentMethod",
         "pickupDate",
         "pickupSlot",
+        "deliveryMethod",
+        "deliveryFee",
         "total",
       ],
       populate: { items: true },

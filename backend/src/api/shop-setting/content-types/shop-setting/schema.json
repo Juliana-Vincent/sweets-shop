@@ -25,6 +25,20 @@
     "maxOrdersPerDay": {
       "type": "integer"
     },
+    "minOrderItems": {
+      "type": "integer",
+      "default": 5,
+      "min": 1
+    },
+    "deliveryPrice": {
+      "type": "decimal",
+      "min": 0
+    },
+    "freeDeliveryOver": {
+      "type": "decimal",
+      "default": 500,
+      "min": 0
+    },
     "pickupMonday": {
       "type": "boolean"
     },

@@ -56,6 +56,21 @@
     "pickupSlot": {
       "type": "string"
     },
+    "deliveryMethod": {
+      "type": "enumeration",
+      "default": "pickup",
+      "enum": [
+        "pickup",
+        "delivery"
+      ]
+    },
+    "deliveryAddress": {
+      "type": "string"
+    },
+    "deliveryFee": {
+      "type": "decimal",
+      "default": 0
+    },
     "note": {
       "type": "text"
     },

@@ -66,7 +66,14 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         </div>
       ) : (
         <ul className="flex flex-col gap-4">
-          {orders.map((order) => (
+          {orders.map((order) => {
+            const isDelivery = order.deliveryMethod === "delivery";
+            const statusLabel =
+              isDelivery && (order.orderStatus === "ready" || order.orderStatus === "completed")
+                ? t(`statusDelivery.${order.orderStatus}`)
+                : t(`status.${order.orderStatus}`);
+
+            return (
             <li key={order.documentId} className="rounded-[28px] bg-milk p-6">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <div className="flex flex-col gap-1">
@@ -77,7 +84,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
                   </span>
                 </div>
                 <span className="rounded-full bg-ribbon px-4 py-1 text-sm font-semibold">
-                  {t(`status.${order.orderStatus}`)}
+                  {statusLabel}
                 </span>
               </div>
 
@@ -91,16 +98,23 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
                     <span className="whitespace-nowrap">{money(item.lineTotal)}</span>
                   </li>
                 ))}
+                {isDelivery && (
+                  <li className="flex justify-between gap-4">
+                    <span>{t("delivery")}</span>
+                    <span className="whitespace-nowrap">{order.deliveryFee ? money(order.deliveryFee) : t("free")}</span>
+                  </li>
+                )}
               </ul>
 
               <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-line pt-4">
                 <span className="text-sm text-cocoa-soft">
-                  {t(`payment.${order.paymentStatus}`)} · {t(`method.${order.paymentMethod}`)}
+                  {t(`payment.${order.paymentStatus}`)} · {isDelivery && order.paymentMethod === "on_pickup" ? t("method.on_delivery") : t(`method.${order.paymentMethod}`)}
                 </span>
                 <span className="font-semibold">{money(order.total)}</span>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </div>

@@ -5,10 +5,11 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useCart, useCartHydrated, type CartItem } from "@/lib/cart-store";
 import type { CartProduct } from "@/lib/cart-types";
+import { countItems, type OrderRules } from "@/lib/order-rules";
 import { loadCartLines, type ResolvedCartLine } from "@/app/[locale]/cart/actions";
 import QuantityStepper from "./QuantityStepper";
 
-export default function CartView() {
+export default function CartView({ rules, hasSlots }: { rules: OrderRules; hasSlots: boolean }) {
   const t = useTranslations("Cart");
   const format = useFormatter();
   const locale = useLocale();
@@ -70,6 +71,7 @@ export default function CartView() {
     0,
   );
   const hasProblems = displayLines.some(({ product }) => !product || !product.available);
+  const missingItems = Math.max(0, rules.minItems - countItems(items));
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-14">
@@ -139,7 +141,12 @@ export default function CartView() {
           <span className="text-lg">{t("subtotal")}</span>
           <span className="font-display text-3xl">{money(subtotal)}</span>
         </div>
-        <p className="text-sm text-cocoa-soft">{t("pickupNote")}</p>
+        <div className="flex flex-col gap-1 text-sm text-cocoa-soft">
+          {rules.deliveryPrice !== null && rules.deliveryPrice > 0 && (
+            <p>{t("freeDelivery", { amount: money(rules.freeDeliveryOver) })}</p>
+          )}
+          <p>{hasSlots ? t("nextStep") : t("nextStepDay")}</p>
+        </div>
 
         {hasProblems && (
           <p role="alert" className="rounded-2xl bg-ribbon px-4 py-3 text-sm font-medium">
@@ -147,7 +154,13 @@ export default function CartView() {
           </p>
         )}
 
-        {hasProblems ? (
+        {!hasProblems && missingItems > 0 && (
+          <p role="status" className="rounded-2xl bg-ribbon px-4 py-3 text-sm font-medium">
+            {t("minItems", { min: rules.minItems, missing: missingItems })}
+          </p>
+        )}
+
+        {hasProblems || missingItems > 0 ? (
           <button
             type="button"
             disabled
