@@ -50,6 +50,14 @@
       },
       "required": true
     },
+    "storage": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "price": {
       "type": "decimal",
       "pluginOptions": {
@@ -125,6 +133,11 @@
       "relation": "manyToOne",
       "target": "api::product-line.product-line",
       "inversedBy": "products"
+    },
+    "relatedProducts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
     }
   }
 }

@@ -92,7 +92,11 @@
     "filter": "Categories",
     "empty": "Nothing in this category yet.",
     "unavailable": "Currently unavailable",
-    "count": "{count, plural, one {# dessert} other {# desserts}}"
+    "count": "{count, plural, one {# dessert} other {# desserts}}",
+    "viewAll": "See all desserts",
+    "quickAdd": "Add {name} to cart",
+    "quickChoose": "Choose an option: {name}",
+    "added": "{name}: added to cart"
   },
   "Cart": {
     "title": "Cart",
@@ -115,7 +119,9 @@
     "nextStep": "You'll choose the day and time in the next step.",
     "nextStepDay": "You'll choose the day in the next step.",
     "freeDelivery": "Free delivery on orders over {amount}.",
-    "minItems": "The minimum order is {min, plural, one {# item} other {# items}}. Add {missing} more."
+    "minItems": "The minimum order is {min, plural, one {# item} other {# items}}. Add {missing} more.",
+    "choose": "Choose an option",
+    "chooseFirst": "First choose: {groups}."
   },
   "Product": {
     "home": "Home",
@@ -126,7 +132,12 @@
     "allergens": "Allergens",
     "noAllergens": "Contains none of the major allergens.",
     "otherFlavors": "Other flavors",
-    "ingredients": "Ingredients"
+    "ingredients": "Ingredients",
+    "perPiece": "per piece",
+    "nearest": "Earliest date: {date}",
+    "chooseDay": "You'll choose the day at checkout.",
+    "storage": "Storage and shelf life",
+    "related": "Goes well with"
   },
   "NotFound": {
     "title": "Nothing sweet here",
@@ -249,5 +260,26 @@
     "regulation": "Regulation (EU) No 1169/2011 of the European Parliament and of the Council on the provision of food information to consumers",
     "intro": "The numbers match the ones you’ll find on each dessert’s page.",
     "empty": "The allergen list is on its way."
+  },
+  "Hero": {
+    "flavor": "Flavor:",
+    "pick": "Choose a flavor",
+    "add": "Add to cart",
+    "choose": "Choose"
+  },
+  "Newsletter": {
+    "label": "Your email",
+    "placeholder": "you@email.com",
+    "submit": "Subscribe",
+    "sending": "Sending…",
+    "success": "Thank you, you're subscribed.",
+    "errors": {
+      "email": "Enter a valid email.",
+      "rate": "Too many attempts. Please try again in a while.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "Footer": {
+    "language": "Language"
   }
 }

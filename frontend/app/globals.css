@@ -65,3 +65,15 @@ input::-ms-clear {
 html:has(dialog[open]:modal) {
   overflow: hidden;
 }
+
+/* A page that ends with a light section (related products) runs straight into the footer */
+main:has([data-flush-footer]) + footer {
+  margin-top: 0;
+}
+
+/* Room under the footer for the "Add to cart" bar fixed to the bottom on phones */
+@media (width < 48rem) {
+  body:has([data-buy-bar]) footer {
+    padding-bottom: 8rem;
+  }
+}

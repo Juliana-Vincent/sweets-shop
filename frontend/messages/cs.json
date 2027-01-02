@@ -92,7 +92,11 @@
     "filter": "Kategorie",
     "empty": "V této kategorii zatím nic není.",
     "unavailable": "Momentálně nedostupné",
-    "count": "{count, plural, one {# dezert} few {# dezerty} other {# dezertů}}"
+    "count": "{count, plural, one {# dezert} few {# dezerty} other {# dezertů}}",
+    "viewAll": "Celá nabídka",
+    "quickAdd": "Přidat {name} do košíku",
+    "quickChoose": "Vybrat variantu: {name}",
+    "added": "{name}: přidáno do košíku"
   },
   "Cart": {
     "title": "Košík",
@@ -115,7 +119,9 @@
     "nextStep": "Den a čas vyberete v dalším kroku.",
     "nextStepDay": "Den vyberete v dalším kroku.",
     "freeDelivery": "Doručení zdarma u objednávek nad {amount}.",
-    "minItems": "Minimální objednávka je {min, plural, one {# kus} few {# kusy} other {# kusů}}. Přidejte ještě {missing, plural, one {# kus} few {# kusy} other {# kusů}}."
+    "minItems": "Minimální objednávka je {min, plural, one {# kus} few {# kusy} other {# kusů}}. Přidejte ještě {missing, plural, one {# kus} few {# kusy} other {# kusů}}.",
+    "choose": "Vyberte variantu",
+    "chooseFirst": "Nejdřív vyberte: {groups}."
   },
   "Product": {
     "home": "Domů",
@@ -126,7 +132,12 @@
     "allergens": "Alergeny",
     "noAllergens": "Neobsahuje žádné z hlavních alergenů.",
     "otherFlavors": "Další příchutě",
-    "ingredients": "Složení"
+    "ingredients": "Složení",
+    "perPiece": "za kus",
+    "nearest": "Nejbližší termín: {date}",
+    "chooseDay": "Den si vyberete při objednávce.",
+    "storage": "Skladování a trvanlivost",
+    "related": "Hodí se k tomu"
   },
   "NotFound": {
     "title": "Tady nic sladkého není",
@@ -265,5 +276,26 @@
     "regulation": "Nařízení Evropského parlamentu a Rady (EU) č. 1169/2011 o poskytování informací o potravinách spotřebitelům",
     "intro": "Čísla alergenů odpovídají číslům, která najdete u každého dezertu.",
     "empty": "Seznam alergenů připravujeme."
+  },
+  "Hero": {
+    "flavor": "Příchuť:",
+    "pick": "Vyberte příchuť",
+    "add": "Do košíku",
+    "choose": "Vybrat"
+  },
+  "Newsletter": {
+    "label": "Váš e-mail",
+    "placeholder": "vas@email.cz",
+    "submit": "Odebírat",
+    "sending": "Odesílám…",
+    "success": "Děkujeme, jste přihlášeni k odběru.",
+    "errors": {
+      "email": "Zadejte platný e-mail.",
+      "rate": "Příliš mnoho pokusů. Zkuste to prosím za chvíli.",
+      "generic": "Něco se pokazilo. Zkuste to prosím znovu."
+    }
+  },
+  "Footer": {
+    "language": "Jazyk"
   }
 }

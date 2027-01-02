@@ -48,6 +48,9 @@ export interface SectionsGiftBanner extends Struct.ComponentSchema {
   attributes: {
     button: Schema.Attribute.Component<'shared.link', false>;
     images: Schema.Attribute.Media<'images', true>;
+    noteLink: Schema.Attribute.Component<'shared.link', false>;
+    noteText: Schema.Attribute.Text;
+    noteTitle: Schema.Attribute.String;
     text: Schema.Attribute.Text;
     title: Schema.Attribute.String;
   };
@@ -60,6 +63,7 @@ export interface SectionsHero extends Struct.ComponentSchema {
   };
   attributes: {
     eyebrow: Schema.Attribute.String;
+    flavors: Schema.Attribute.Relation<'oneToMany', 'api::product.product'>;
     image: Schema.Attribute.Media<'images'>;
     primaryButton: Schema.Attribute.Component<'shared.link', false>;
     secondaryButton: Schema.Attribute.Component<'shared.link', false>;

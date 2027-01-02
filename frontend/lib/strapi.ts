@@ -39,6 +39,20 @@ export type Category = {
   image: StrapiImage | null;
 };
 
+// What a product card needs. Lists load only this, not the whole product.
+export type CardProduct = {
+  id: number;
+  documentId: string;
+  name: string;
+  slug: string;
+  price: number;
+  weight: string | null;
+  available: boolean;
+  images: StrapiImage[] | null;
+  variantGroups: { id: number; name: string }[];
+  category: { id: number; name: string; slug: string } | null;
+};
+
 export type Product = {
   id: number;
   documentId: string;
@@ -99,6 +113,7 @@ export type HeroSection = {
   image: StrapiImage | null;
   primaryButton: StrapiLink | null;
   secondaryButton: StrapiLink | null;
+  flavors: CardProduct[] | null;
 };
 
 export type ShopSettings = {
@@ -124,7 +139,7 @@ export type CategoryGridSection = {
   __component: "sections.category-grid";
   id: number;
   title: string | null;
-  categories: Category[];
+  categories: (Category & { subtitle: string | null; products: { id: number }[] | null })[];
 };
 
 export type ProductRowSection = {
@@ -132,7 +147,7 @@ export type ProductRowSection = {
   id: number;
   title: string | null;
   text: string | null;
-  products: Product[];
+  products: CardProduct[];
   link: StrapiLink | null;
 };
 
@@ -143,6 +158,9 @@ export type GiftBannerSection = {
   text: string | null;
   images: StrapiImage[] | null;
   button: StrapiLink | null;
+  noteTitle: string | null;
+  noteText: string | null;
+  noteLink: StrapiLink | null;
 };
  
 export type Allergen = { id: number; name: string; code: number };
@@ -156,6 +174,8 @@ export type AllergenDetail = Allergen & {
 export type ProductDetail = Product & {
   description: BlocksContent | string | null;
   ingredients: string | null;
+  storage: string | null;
+  relatedProducts: CardProduct[] | null;
   leadTimeDays: number | null;
   category: Pick<Category, "id" | "name" | "slug"> | null;
   allergens: Allergen[];
@@ -179,18 +199,26 @@ export type Section =
 
 export type Homepage = { sections: Section[] };
 
+const CARD_QUERY = {
+  fields: ["name", "slug", "price", "weight", "available"],
+  populate: {
+    images: true,
+    variantGroups: { fields: ["name"] },
+    category: { fields: ["name", "slug"] },
+  },
+};
+
 const SECTIONS_POPULATE = {
   on: {
-    "sections.hero": { populate: "*" },
+    "sections.hero": {
+      populate: { image: true, primaryButton: true, secondaryButton: true, flavors: CARD_QUERY },
+    },
     "sections.category-grid": {
-      populate: { categories: { populate: ["image"] } },
+      populate: { categories: { populate: { image: true, products: { fields: ["slug"] } } } },
     },
     "sections.product-row": {
       populate: {
-        products: {
-          fields: ["name", "slug", "price", "weight", "available"],
-          populate: ["images"],
-        },
+        products: CARD_QUERY,
         link: true,
       },
     },
@@ -225,15 +253,14 @@ export function getProducts(locale: string, categorySlug?: string) {
   const query = qs.stringify(
     {
       filters: categorySlug ? { category: { slug: { $eq: categorySlug } } } : undefined,
-      fields: ["name", "slug", "price", "weight", "available"],
-      populate: { images: true },
+      ...CARD_QUERY,
       sort: ["name:asc"],
       pagination: { pageSize: 100 },
     },
     { encodeValuesOnly: true },
   );
 
-  return strapiFetch<Product[]>("products", query, locale);
+  return strapiFetch<CardProduct[]>("products", query, locale);
 }
 
 export async function getProduct(locale: string, slug: string) {
@@ -244,6 +271,7 @@ export async function getProduct(locale: string, slug: string) {
         images: true,
         category: { fields: ["name", "slug"] },
         allergens: { fields: ["name", "code"] },
+        relatedProducts: CARD_QUERY,
         variantGroups: { populate: { options: { populate: ["image"] } } },
         productLine: {
           fields: ["name", "label"],

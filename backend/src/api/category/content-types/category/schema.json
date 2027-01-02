@@ -32,6 +32,14 @@
       },
       "targetField": "name"
     },
+    "subtitle": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "image": {
       "type": "media",
       "pluginOptions": {

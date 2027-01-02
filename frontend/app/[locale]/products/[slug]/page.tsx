@@ -8,8 +8,10 @@ import SetAlternates from "@/components/SetAlternates";
 import ProductGallery from "@/components/ProductGallery";
 import AddToCart from "@/components/AddToCart";
 import FlavorSwitcher from "@/components/FlavorSwitcher";
+import Accordion from "@/components/Accordion";
+import PickupInfo from "@/components/PickupInfo";
+import RelatedProducts from "@/components/RelatedProducts";
 import { categoryPath } from "@/lib/routes";
-
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -79,6 +81,14 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="flex flex-col gap-7">
           <div className="flex flex-col gap-4">
+            {product.category && (
+              <Link
+                href={categoryPath(product.category.slug)}
+                className="-mb-1 self-start text-[15px] font-semibold text-rose underline underline-offset-4"
+              >
+                {product.category.name}
+              </Link>
+            )}
             <h1 className="font-display text-5xl leading-none tracking-tight text-balance hyphens-auto md:text-6xl xl:text-7xl">
               {product.name}
             </h1>
@@ -91,7 +101,10 @@ export default async function ProductPage({ params }: Props) {
                   maximumFractionDigits: 0,
                 })}
               </span>
-              {product.weight && <span className="text-cocoa-soft">{product.weight}</span>}
+              <span className="text-cocoa-soft">
+                {t("perPiece")}
+                {product.weight && `, ${product.weight}`}
+              </span>
             </p>
 
             <FlavorSwitcher line={product.productLine} currentId={product.documentId} />
@@ -103,14 +116,9 @@ export default async function ProductPage({ params }: Props) {
             </div>
           )}
 
-          {/* The cart gets wired up in Phase 2 */}
           <AddToCart product={product} />
 
-          {product.leadTimeDays ? (
-            <p className="rounded-3xl bg-milk px-5 py-4 text-cocoa-soft">
-              {t("leadTime", { days: product.leadTimeDays })}
-            </p>
-          ) : null}
+          {product.available && <PickupInfo leadTimeDays={product.leadTimeDays} />}
 
           <section className="flex flex-col gap-3">
             <h2 className="font-display text-2xl">{t("allergens")}</h2>
@@ -133,20 +141,16 @@ export default async function ProductPage({ params }: Props) {
             )}
           </section>
 
-          {product.ingredients && (
-            <details open className="group border-y border-line">
-              <summary className="flex h-16 cursor-pointer list-none items-center justify-between text-lg font-semibold">
-                {t("ingredients")}
-                <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
-              </summary>
-              <p className="whitespace-pre-line pb-5 leading-relaxed text-cocoa-soft">
-                {product.ingredients}
-              </p>
-            </details>
+          {(product.ingredients || product.storage) && (
+            <div className="border-t border-line">
+              {product.ingredients && <Accordion title={t("ingredients")} text={product.ingredients} open />}
+              {product.storage && <Accordion title={t("storage")} text={product.storage} />}
+            </div>
           )}
         </div>
       </div>
     </div>
+    <RelatedProducts product={product} locale={locale} />
     <SetAlternates alternates={alternates} fallback={{ pathname: "/products" }} />
     </>
   );

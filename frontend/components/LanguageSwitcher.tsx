@@ -10,7 +10,8 @@ const labels: Record<string, { short: string; name: string }> = {
   uk: { short: "UA", name: "Українська" },
 };
 
-export default function LanguageSwitcher() {
+// "text" = plain language names (footer), default = the pill with CZ / EN / UA (header, menu)
+export default function LanguageSwitcher({ variant = "pill" }: { variant?: "pill" | "text" }) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -23,6 +24,25 @@ export default function LanguageSwitcher() {
       return;
     }
     router.replace(pathname, { locale: target });
+  }
+
+  if (variant === "text") {
+    return (
+      <div className="flex flex-wrap gap-x-4 gap-y-2">
+        {routing.locales.map((l) => (
+          <button
+            key={l}
+            type="button"
+            lang={l}
+            onClick={() => switchTo(l)}
+            aria-current={l === locale ? "true" : undefined}
+            className={l === locale ? "font-semibold text-cocoa" : "hover:text-rose"}
+          >
+            {labels[l].name}
+          </button>
+        ))}
+      </div>
+    );
   }
 
   return (

@@ -22,6 +22,17 @@
       "type": "component",
       "component": "shared.link",
       "repeatable": false
+    },
+    "noteTitle": {
+      "type": "string"
+    },
+    "noteText": {
+      "type": "text"
+    },
+    "noteLink": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
     }
   },
   "config": {}
